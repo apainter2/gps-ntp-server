@@ -85,3 +85,6 @@
 - Removed the files from the old build and one card's boot command line. Covered the code on the receiver in the photo of the GPS board.
 - Passwordless sudo is now optional. `deploy.sh` asks for the password if it is needed.
 - The globe uses an image of the Earth at night from NASA, and a star background drawn for this project. The relief image was removed.
+
+## v0.1.0, 2026-12-24
+First public release, marked as a pre-release. It contains everything above. [Some parts](docs/OPERATIONS.md#not-yet-verified) have not been tested for real, including a full rebuild from the build guide.
