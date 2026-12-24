@@ -35,7 +35,7 @@ This replaces every screenshot in `docs/images/`. Look at each one before you co
 ## Changes
 
 1. Add tests for changed behaviour, with invented values: `ntp.example.com`, `operator` and `10.0.0.0/24`.
-2. Update the documentation that describes it, and `CHANGELOG.md`.
+2. Update the documentation that describes it, and `CHANGELOG.md`, newest entry first.
 3. Run the tests and the privacy check. To make the check look for your own names too, list them in `privacy.local.txt`, one per line. Git ignores that file.
 4. Say what you tested, and whether it ran on a real Pi.
 
