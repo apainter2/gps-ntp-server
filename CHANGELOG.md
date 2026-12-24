@@ -92,3 +92,7 @@ First public release, marked as a pre-release. It contains everything above. [So
 ## v0.1.1, 2026-12-24
 - Updates page: if a changelog cannot be shown, the page says why in plain words, and the service no longer shows as failed. Raspberry Pi packages and some new security updates have no changelog online.
 - Corrected the documentation: updates have been installed from the admin page for real, with one small package.
+
+## Unreleased
+- Tested a full rebuild from the build guide on a blank card, and a deploy with a typed `sudo` password. Both worked ([details](docs/OPERATIONS.md#rebuild-test-2026-12-24)).
+- Corrected the build guide: the firewall timer now comes before the firewall, a command that always failed is gone, and it says when to set up passwordless sudo.

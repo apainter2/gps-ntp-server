@@ -13,12 +13,16 @@ Host ntp
 ## 1. Flash the SD card
 In Raspberry Pi Imager choose Raspberry Pi 3 and **Raspberry Pi OS Lite (64-bit)**. Set hostname `ntp`, user `operator`, your timezone, SSH with public-key authentication, no Wi-Fi. Boot on Ethernet.
 
+If this address belonged to another card before, SSH refuses to connect because the host key has changed. Remove the old key with `ssh-keygen -R 10.0.0.11`.
+
+If a script or another person will do the next steps over SSH, set up [passwordless sudo](#optional-passwordless-sudo-on-the-pi) now. You can undo it at the end.
+
 ## 2. Packages (on the Pi)
 ```bash
 sudo apt update
 sudo apt install gpsd gpsd-clients pps-tools chrony i2c-tools htop unattended-upgrades needrestart nginx-light rsync
-sudo systemctl disable --now systemd-timesyncd
 ```
+This takes about 10 minutes on a Pi 3 B+. Installing `chrony` removes `systemd-timesyncd`, so there is no need to turn that off.
 
 ## 3. Configuration files
 Enter your names, addresses and networks in `site.conf`:
@@ -46,10 +50,19 @@ sudo reboot
 ```
 
 ## 5. Services (on the Pi)
+A mistake in the firewall rules can lock you out of SSH. So first set a timer that removes the rules after 150 seconds:
+```bash
+sudo systemd-run --on-active=150 --unit=fw-rollback nft flush ruleset
+```
+Then start the services:
 ```bash
 sudo systemctl enable --now gpsd chrony nftables
 ```
-Before enabling the firewall over SSH, set a rollback timer: `sudo systemd-run --on-active=150 --unit=fw-rollback nft flush ruleset`. Cancel it with `sudo systemctl stop fw-rollback.timer` once a new SSH session works.
+Open a second SSH session. If it works, cancel the timer:
+```bash
+sudo systemctl stop fw-rollback.timer
+```
+If it does not work, wait for the timer, then correct `LAN` in `site.conf` and repeat step 3 for `etc/nftables.conf`.
 
 ## 6. Dashboard and admin interface
 ```bash

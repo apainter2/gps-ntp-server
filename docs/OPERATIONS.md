@@ -87,7 +87,7 @@ ssh ntp sudo python3 -I -B /opt/ntpdash/helper/makecert.py --renew
 | Sync | `chronyc tracking` | stratum 1, refid PPS |
 | Selection | `sudo chronyc selectdata` | no `T` or `x` in the first column |
 | Clients | `sudo chronyc clients` | LAN addresses |
-| Services | `systemctl is-active chrony gpsd nginx ntpdash-collector ntpdash-helper ntpdash-admin nftables` | all active |
+| Services | `systemctl is-active chrony gpsd nginx ntpdash-collector ntpdash-helper ntpdash-admin nftables` | all active. After a restart, `ntpdash-helper` and `ntpdash-admin` are inactive until someone uses the admin page |
 
 ## Troubleshoot
 | Symptom | Check |
@@ -133,8 +133,19 @@ ssh ntp sudo python3 -I -B /opt/ntpdash/helper/makecert.py --renew
 - Most faults with real causes. The rules are unit-tested, and on the Pi a GPS fault was simulated and the collector was really stopped.
 - Audit log rotation on its monthly schedule. The rule was run by hand on a copy of the log, and the page's code still read every entry.
 - The low-voltage warning on the admin Overview with a real low voltage.
-- A full rebuild from [BUILD.md](BUILD.md).
-- A deploy without passwordless sudo, typing the password.
+- A rebuild from [BUILD.md](BUILD.md) on another Pi model or with another GPS board.
+- Putting back a changed setting from a settings file after a rebuild. In the rebuild test the file was accepted, but it matched the settings already there.
+
+## Rebuild test, 2026-12-24
+The server was rebuilt from [BUILD.md](BUILD.md) on a blank 16 GB card in the same Raspberry Pi 3 B+, with version 0.1.1. The live card was taken out first and put back afterwards.
+
+- Every step worked. The guide had three faults, now corrected: a command to turn off a service that was already removed, the firewall timer described after the command that needs it, and passwordless sudo mentioned only at the end.
+- Installing the packages took about 11 minutes, and the deploy 90 seconds.
+- Installed packages, enabled services, firewall rules, SSH settings and program files were the same as on the live card.
+- After a restart, chrony was locked to PPS 66 s after boot, at stratum 1. No service had failed.
+- Creating an admin user, logging in, and a second deploy with a typed `sudo` password worked.
+- Telegram and Let's Encrypt were not set up on the test card.
+- The first deploy repeats two comment lines in `chrony.conf`. This has no effect.
 
 ## Service buttons test, 2026-12-23
 Restart, Stop and Start in the table on the admin Overview were used on the real Pi for both chrony and gpsd. A stopped service stayed off until it was started. After each start or restart the clock followed PPS again, for chrony within about a minute.
