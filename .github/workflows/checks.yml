@@ -11,18 +11,26 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-24.04
+    container: python:3.13-slim-trixie # Debian 13, as on the Pi
     timeout-minutes: 10
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git openssl
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: pip install --quiet --root-user-action=ignore 'flask==3.1.*'
+      - run: python -m unittest discover -s tests
+  page:
+    runs-on: ubuntu-24.04
+    container: node:24-slim
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: "3.13"
-      - run: pip install 'flask==3.1.*'
-      - run: python -m unittest discover -s tests
       - run: node --test tests/orbits.test.js
       - name: Check the syntax of scripts
+        shell: bash
         run: |
           for f in deploy/*.sh scripts/*.sh; do bash -n "$f"; done
           for f in scripts/*.cjs static/*.js admin-static/*.js; do node --check "$f"; done

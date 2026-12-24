@@ -2,7 +2,7 @@
 
 ## Tests
 
-You need Python 3.13, Flask, OpenSSL and Node.js. No test needs a Pi.
+You need Python 3.13, Flask, OpenSSL and Node.js. No test needs a Pi. Use Debian 13 if you can, as on the Pi: some tests fail on Ubuntu 24.04.
 
 ```bash
 python3 -m unittest discover -s tests
