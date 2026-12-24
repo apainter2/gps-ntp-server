@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The first deploy to a new card no longer repeats two comment lines in `chrony.conf`. This had no effect on the server.
+
 ## v1.0.0, 2026-12-24
 First full release. The program is the same as in v0.1.1. [Some parts](docs/OPERATIONS.md#not-yet-verified) have still not been tested for real.
 

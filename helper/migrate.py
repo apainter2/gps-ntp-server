@@ -9,10 +9,8 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
-from ntpdash_helper.chronyconf import (ChronyConfig, parse_existing, read_text, render_conf,  # noqa: E402
-                                       render_sources, run, write_atomic)
-
-MOVED = ("refclock", "allow", "authselectmode", "server", "pool")
+from ntpdash_helper.chronyconf import (ChronyConfig, main_without_moved, parse_existing, read_text,  # noqa: E402
+                                       render_conf, render_sources, run, write_atomic)
 
 c = ChronyConfig()
 if os.path.exists(c.state):
@@ -21,9 +19,7 @@ others = sorted(set(glob.glob("/etc/chrony/sources.d/*.sources")) - {c.sources_f
 touched = [c.main, c.sources_file, c.conf_file, *others]
 before = {p: read_text(p) for p in touched}
 cfg = parse_existing("\n".join(t for t in before.values() if t))
-main = "\n".join(l for l in before[c.main].splitlines() if l.split()[:1] not in [[m] for m in MOVED])
-main = "# Sources, reference clocks and client ranges are in sources.d/ntpdash.sources\n" \
-       "# and conf.d/ntpdash.conf, written by the admin page.\n" + main.strip() + "\n"
+main = main_without_moved(before[c.main])
 c.check_syntax(cfg, main)
 
 backup = "/var/lib/ntpdash/backup-" + time.strftime("%Y%m%d-%H%M%S")

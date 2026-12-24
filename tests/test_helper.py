@@ -125,6 +125,14 @@ class Chrony(Box):
         both = chronyconf.render_sources(CFG) + chronyconf.render_conf(CFG)
         self.assertEqual(chronyconf.parse_existing(both), CFG)
 
+    def test_main_without_moved(self):
+        with open(os.path.join(os.path.dirname(__file__), "../config/pi/etc/chrony/chrony.conf")) as fh:
+            shipped = fh.read()
+        self.assertEqual(chronyconf.main_without_moved(shipped), shipped)
+        old = "server a.example iburst\nallow 10.0.0.0/24\n# my note\nmakestep 1 3\n"
+        new = "\n".join(chronyconf.MOVED_NOTE) + "\n# my note\nmakestep 1 3\n"
+        self.assertEqual(chronyconf.main_without_moved(old), new)
+
     def test_sources_reload_not_restart(self):
         r = self.cc.change("sources", CFG["sources"] + [src("new.example.org", nts=True)], 1)
         self.assertIn("server new.example.org iburst nts\n", self.text(self.cc.sources_file))

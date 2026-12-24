@@ -145,7 +145,7 @@ The server was rebuilt from [BUILD.md](BUILD.md) on a blank 16 GB card in the sa
 - After a restart, chrony was locked to PPS 66 s after boot, at stratum 1. No service had failed.
 - Creating an admin user, logging in, and a second deploy with a typed `sudo` password worked.
 - Telegram and Let's Encrypt were not set up on the test card.
-- The first deploy repeats two comment lines in `chrony.conf`. This has no effect.
+- The first deploy repeated two comment lines in `chrony.conf`, with no effect. This is corrected, and checked with a unit test but not on a new card.
 
 ## Service buttons test, 2026-12-23
 Restart, Stop and Start in the table on the admin Overview were used on the real Pi for both chrony and gpsd. A stopped service stayed off until it was started. After each start or restart the clock followed PPS again, for chrony within about a minute.

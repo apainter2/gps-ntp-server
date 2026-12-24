@@ -10,6 +10,9 @@ from . import validate
 from .validate import Invalid
 
 HEADER = "# Written by ntpdash-helper from /var/lib/ntpdash/config.json. Use the admin page, not an editor.\n"
+MOVED = ("refclock", "allow", "authselectmode", "server", "pool")
+MOVED_NOTE = ("# Sources, reference clocks and client ranges are in sources.d/ntpdash.sources",
+              "# and conf.d/ntpdash.conf, written by the admin page.")
 ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8"}
 SECTIONS = {"sources": validate.sources, "refclocks": validate.refclocks, "allow": validate.allow}
 
@@ -79,6 +82,12 @@ def render_conf(cfg):
             + "# Every source votes, so the internet sources can outvote a faulty GPS.\n"
             + "authselectmode ignore\n"
             + "".join(f"allow {a}\n" for a in cfg["allow"]))
+
+
+def main_without_moved(text):
+    """chrony.conf without the lines that move to the helper's files, and one note that says where they are."""
+    kept = [l for l in text.splitlines() if l.split()[:1] not in [[m] for m in MOVED] and l not in MOVED_NOTE]
+    return "\n".join(MOVED_NOTE) + "\n" + "\n".join(kept).strip() + "\n"
 
 
 def parse_existing(text):
