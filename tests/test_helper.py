@@ -335,6 +335,24 @@ class Socket(Box):
         d = self.ask("login", {"user": "operator", "password": PASSWORD})["data"]
         return {"token": d["token"], "csrf": d["csrf"]}
 
+    def test_changelog(self):
+        s = self.login()
+        with open(f"{self.dir}/state/updates.json", "w") as fh:
+            json.dump({"checked": 1, "packages": [{"name": "sudo"}]}, fh)
+        gone = "Changelog unavailable for sudo=1.9-3+deb13u9"
+        for log, ok, text in (
+                ("sudo (1.9-3) trixie; urgency=high\n\n  * Fix E: this\n", True, "sudo (1.9-3)"),
+                (f"Err:1 https://x sudo\n  {gone} (404  Not Found [IP: 192.0.2.1 443])\nE: Failed to fetch https://x/sudo  {gone} (404  Not Found [IP: 192.0.2.1 443])\n", False, "No changelog is available"),
+                (f"E: Failed to fetch changelog:/sudo.changelog  {gone}\n", False, "No changelog is available"),
+                (f"E: Failed to fetch https://x/sudo  {gone} (Could not resolve 'x')\n", False, "could not be downloaded")):
+            with open(f"{self.dir}/state/jobs/changelog.log", "w") as fh:
+                fh.write(log)
+            d = self.ask("updates.changelog", {"package": "sudo"}, **s)["data"]
+            self.assertEqual((d["ok"], text in d["text"]), (ok, True), d)
+        self.fake.fail = "start"  # for example, a timeout
+        self.assertIn("could not be downloaded", self.ask("updates.changelog", {"package": "sudo"}, **s)["data"]["text"])
+        self.assertEqual(self.ask("updates.changelog", {"package": "bash"}, **s)["code"], "invalid")
+
     def test_every_operation_needs_a_session(self):
         for op in list(ops.Ops.TABLE) + ["session", "logout"]:
             self.assertEqual(self.ask(op)["code"], "unauthenticated", op)

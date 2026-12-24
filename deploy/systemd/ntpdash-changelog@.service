@@ -6,6 +6,8 @@ Type=oneshot
 DynamicUser=yes
 Environment=LC_ALL=C.UTF-8
 ExecStart=/usr/bin/apt-get changelog %I
+# 100 is any apt error, usually that nobody published a changelog. The helper explains it on the page
+SuccessExitStatus=100
 StandardOutput=truncate:/var/lib/ntpdash/jobs/changelog.log
 StandardError=inherit
 ProtectSystem=strict

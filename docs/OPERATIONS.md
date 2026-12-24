@@ -120,8 +120,8 @@ ssh ntp sudo python3 -I -B /opt/ntpdash/helper/makecert.py --renew
 - The antenna short-circuit state. Nobody has shorted the antenna, and whether this HAT's wiring supports the check is not known.
 - The 24 hour and 7 day charts, on both sites, with a full day and week of real history. They were checked with made-up data.
 - History surviving a sudden power cut. It survives a restart of the collector and a power off. Up to 15 minutes can be lost, because it is saved that often.
-- Installing updates from the page, including its live log if the upgrade restarts the admin services.
-- The reboot-needed notice, pending-update list and changelog button with real pending updates. The page was checked with made-up data, and the changelog unit with an installed package.
+- A large update from the page, or one that restarts the admin services while its live log is open. One small security update (`sudo`) was installed this way on 2026-12-23.
+- The reboot-needed notice after a real update. The page was checked with made-up data.
 - A scheduled reboot actually firing. Scheduling and cancelling work.
 - Rejection of a faulty GPS by the internet sources.
 - The PPS card's `Pulsing` and `No pulse` states.

@@ -88,3 +88,7 @@
 
 ## v0.1.0, 2026-12-24
 First public release, marked as a pre-release. It contains everything above. [Some parts](docs/OPERATIONS.md#not-yet-verified) have not been tested for real, including a full rebuild from the build guide.
+
+## Unreleased
+- Updates page: if a changelog cannot be shown, the page says why in plain words, and the service no longer shows as failed. Raspberry Pi packages and some new security updates have no changelog online.
+- Corrected the documentation: updates have been installed from the admin page for real, with one small package.

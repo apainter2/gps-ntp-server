@@ -101,7 +101,7 @@ Times are Unix seconds unless noted. Operations not listed return `{}`.
 |---|---|
 | `config.get`, `config.set_*`, `config.restore`, `config.revert` | `sources[]`, `refclocks` (`gps_offset`, `pps_offset`, seconds), `allow[]`, `version` (send it back with the next change), `warnings[]`, `hand_edited`, `can_revert`, `last_restart` (null if the helper has not restarted chrony since it started), `firewall` (`lan`, `ntp_only[]`, from `site.conf`) |
 | `updates.list` | `checked`, `lists_updated`, `packages[]` (`name`, `current`, `new`, `summary`, `security`, `held`), `reboot`, `reboot_reasons[]`, `services[]` (need a restart), `jobs.update` and `jobs.upgrade` (`running`, `id`, `ok`), `reboot_at` (null if none). Before the first check, only `checked` (null), `packages`, `jobs` and `reboot_at` |
-| `updates.changelog` | `text` (first 32 KB), `ok` |
+| `updates.changelog` | `text` (first 32 KB), `ok`. If `ok` is false, `text` says why there is no changelog |
 | `job.log` | `running`, `id` (changes with each run), `ok` (null while running or if never run), `text` (32 KB at most), `offset` (send it with the next call), `size` |
 | `system.reboot`, `system.cancel_reboot` | `reboot_at` |
 | `cert.*` | `subject`, `issuer`, `self_signed`, `from` and `until` (Unix time), `fingerprint` (SHA-256), `names[]`, `missing[]` (server names not covered), `wanted[]`, `chain` (count), `pem`, `csr` (null if none), `acme`: `on` (renews itself), `running`, `names[]`, `provider`, `renews` (Unix time), `last` (`time`, `error`, `detail`; null if none). Never a private key or credentials |

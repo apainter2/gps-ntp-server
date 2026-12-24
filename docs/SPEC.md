@@ -21,7 +21,7 @@ Serve accurate time to the home LAN from GPS with pulse-per-second (PPS), keep w
 | 11 | Rotating globe with location and satellites | Done | Positions from CelesTrak orbits. Heights not to scale |
 | 12 | Reboot-needed notice | Done | Both pages. Not yet seen with a real pending reboot |
 | 13 | Admin: edit time sources and settings | Done | Sources, offsets, client ranges, revert, service restart |
-| 14 | Admin: list, install updates, reboot | Partial | Checking and rebooting work. Install is built but not run |
+| 14 | Admin: list, install updates, reboot | Done | One small update installed so far |
 | 15 | HTTPS for both pages, login for admin | Done | HTTP redirects. Self-signed certificate by default, separate password |
 | 16 | CelesTrak orbit data | Done | Downloaded once a day, never more than every 2 hours. Includes the ISS and its next pass |
 | 17 | British English and plain descriptions on both pages | Done | |

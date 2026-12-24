@@ -35,7 +35,7 @@ A GPS-disciplined stratum 1 NTP server on a Raspberry Pi 3B+, with a LAN-only we
 | Let's Encrypt certificates by DNS challenge, renewed automatically | Done. An automatic renewal by Let's Encrypt itself has not been seen yet |
 | Admin interface: stay logged in for 30 days ("Remember me") | Done |
 | Admin interface: Overview with time, GPS, server and service figures, and server graphs | Done |
-| Admin interface: installing updates | Built, not yet run for real ([details](docs/OPERATIONS.md#not-yet-verified)) |
+| Admin interface: installing updates | Done. Used for one small update so far ([details](docs/OPERATIONS.md#not-yet-verified)) |
 | Fault warnings on the dashboard | Done |
 | Alerts by Telegram, and commands such as `/status` | Done, connected |
 | Alerts by email | Built, optional, not yet set up with a real mailbox |

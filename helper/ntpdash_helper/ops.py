@@ -331,7 +331,12 @@ class Ops:
         detail["package"] = name
         code, out = self.run([SYSTEMCTL, "start", f"ntpdash-changelog@{escape_unit(name)}.service"], timeout=60)
         text = (read_text(f"{self.state}/jobs/changelog.log") or "")[:LOG_CHUNK]
-        return {"text": text or out, "ok": code == 0}
+        if not code and not re.search(r"^E: ", text, re.M):
+            return {"text": text, "ok": True}
+        # apt gives a reason in brackets, or none if the archive offers no changelogs at all
+        if re.search(r"^E: .*Changelog unavailable for \S+( \(404 .*)?$", text, re.M):
+            return {"text": "No changelog is available for this version.", "ok": False}
+        return {"text": "The changelog could not be downloaded. Try again later.", "ok": False}
 
     def updates_install(self, args, detail):
         exact_keys(args, ())

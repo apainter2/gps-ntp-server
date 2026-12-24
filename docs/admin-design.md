@@ -1,6 +1,6 @@
 # Admin interface: privileged helper and login design
 
-Status: built and deployed 2026-12-22. Installing updates from the page is not yet run for real; see [OPERATIONS.md](OPERATIONS.md#not-yet-verified).
+Status: built and deployed 2026-12-22. Installing updates from the page has been used for one small update; see [OPERATIONS.md](OPERATIONS.md#not-yet-verified).
 
 Changes made while building:
 - Login delay counts per address and overall, not per user, so one device's failures do not immediately lock out an admin elsewhere.
