@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS Time Server admin</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/" title="Open the dashboard"><img src="/logo.svg" alt="" width="36" height="36"><span>GPS Time Server<small>Admin</small></span></a>
+  <div id="sync" class="chip" hidden></div>
+  <nav id="nav" hidden>
+    <a href="#overview">Overview</a><a href="#sources">Time sources</a><a href="#clock">GPS and clients</a>
+    <a href="#alerts">Alerts</a><a href="#cert">Certificate</a><a href="#updates">Updates</a><a href="#audit">Audit Log</a>
+  </nav>
+  <div id="utc" class="clock"></div>
+  <div id="who" hidden><a id="user" href="#account" title="Change your password"></a> <button id="logout" class="quiet">Log out</button></div>
+</header>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<main>
+  <form id="login" class="panel narrow" method="post" hidden>
+    <h1>Log in</h1>
+    <p>Manage time sources, client access, updates and reboots on the NTP server.</p>
+    <label>User name <input name="user" autocomplete="username" required autocapitalize="none" spellcheck="false"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <div class="remember"><label class="inline"><input name="remember" type="checkbox"> Remember me for 30 days</label></div>
+    <p class="hint">Only tick this on your own device. Updates, reboots and certificate changes still ask for the password.</p>
+    <button>Log in</button>
+    <p class="hint">No account? Run <code>sudo ntpdash-passwd &lt;name&gt;</code> on the server.</p>
+  </form>
+
+  <section id="overview" class="page" hidden>
+    <div id="notices"></div>
+    <h2>Time service</h2><div class="cards" id="c_time"></div>
+    <h2>GPS receiver</h2><div class="cards" id="c_gps"></div>
+    <h2>Server</h2><div class="cards" id="c_server"></div>
+    <div class="panel"><div class="head"><h2>Server history</h2>
+        <span class="ranges" role="group" aria-label="Time range"><button type="button" data-range="recent" aria-pressed="true">3 hours</button><button type="button" data-range="day" aria-pressed="false">24 hours</button><button type="button" data-range="week" aria-pressed="false">7 days</button></span></div>
+      <div class="charts"><div><h3>CPU temperature</h3><canvas id="h_temp" role="img" aria-label="Graph of CPU temperature"></canvas></div>
+        <div><h3>CPU use</h3><canvas id="h_cpu" role="img" aria-label="Graph of CPU use"></canvas></div>
+        <div><h3>Memory in use</h3><canvas id="h_mem" role="img" aria-label="Graph of memory in use"></canvas></div></div>
+      <p class="hint">Over 24 hours and 7 days the lines are averages. The shading on CPU use shows the highest and lowest values.</p></div>
+    <div class="panel"><h2>Services</h2>
+      <p>Restarting chrony stops time service for a few seconds, and clears the client list. Restart gpsd if satellites stop appearing. A stopped service stays off until you start it here or the server reboots.</p>
+      <div class="scroll"><table id="t_services"></table></div></div>
+    <div class="panel"><h2>Settings backup</h2>
+      <p>Saves the time sources, GPS and PPS offsets, and client networks to a file, in case the SD card fails. The file does not contain passwords or the certificate. Restoring replaces all of those settings, and you can undo it with “Revert last change”.</p>
+      <button id="set_save">Download settings</button>
+      <button id="set_load" class="quiet">Restore from file…</button>
+      <input type="file" id="set_file" accept=".json" aria-label="Settings file" hidden></div>
+    <div class="panel"><h2>Reboot or power off</h2>
+      <p>While the server is off, clients rely on their own clocks or on other servers. A reboot takes about a minute. After a power off, the server stays off until someone disconnects its power supply and connects it again.</p>
+      <p id="scheduled" hidden></p>
+      <button id="reboot" class="danger">Reboot now…</button>
+      <span class="group"><label class="inline">or at <input type="time" id="reboot_at" value="03:30"></label>
+      <button id="reboot_later">Schedule…</button></span>
+      <button id="reboot_cancel" hidden>Cancel scheduled reboot</button>
+      <button id="power_off" class="danger">Power off…</button></div>
+  </section>
+
+  <section id="sources" class="page" hidden>
+    <div class="panel"><h2>Internet time sources</h2>
+      <p>These servers check the GPS clock, and take over if it fails. Keep at least four enabled, run by different organisations, so that a faulty one can be outvoted. Changes take effect when you save them.</p>
+      <div class="scroll"><table id="t_sources"></table></div>
+      <form id="add" class="row">
+        <select name="type" aria-label="Type"><option>server</option><option>pool</option></select>
+        <input name="address" aria-label="Hostname or IP address" placeholder="Hostname or IP address" required autocapitalize="none" spellcheck="false">
+        <label class="inline"><input type="checkbox" name="nts"> NTS</label>
+        <button class="quiet">Add to list</button>
+      </form>
+      <p class="hint"><b>Pool</b>: a name that supplies several servers; two are used. <b>NTS</b>: checks that replies really come from this server, if it supports that.
+        <b>Prefer</b>: use this source first when several are good. <b>Trust</b>: assume this source is right when others disagree. <b>Monitor only</b>: measure this source, but never use it.</p>
+      <div class="row"><button id="save_sources" disabled>Save sources</button>
+        <button id="undo_sources" class="quiet" disabled>Discard edits</button></div></div>
+    <div class="panel"><h2>Previous configuration</h2>
+      <p>Restores the sources, offsets and client networks as they were before the last saved change. Reverting twice brings the change back.</p>
+      <button class="revert">Revert last change</button></div>
+  </section>
+
+  <section id="clock" class="page" hidden>
+    <form class="panel" id="f_clock"><h2>GPS and PPS offsets</h2>
+      <p>GPS messages say which second it is, and the pulse-per-second (PPS) signal marks exactly when it starts. The GPS offset corrects for the delay in those messages, and need only be accurate to about a tenth of a second. Leave the PPS offset at 0 unless you have measured an antenna cable delay. Saving restarts chrony.</p>
+      <p id="gps_now"></p>
+      <label>GPS offset (seconds) <input name="gps_offset" inputmode="decimal" required></label>
+      <label>PPS offset (seconds) <input name="pps_offset" inputmode="decimal" required></label>
+      <button>Save offsets</button></form>
+    <form class="panel" id="f_allow"><h2>Clients allowed to use this server</h2>
+      <p>Enter one private network per line, such as 10.0.0.0/24. <span id="fw_ranges"></span> This limit is set in the server’s firewall from the command line, not on this page. Saving restarts chrony.</p>
+      <label>Networks <textarea name="allow" rows="4" spellcheck="false"></textarea></label>
+      <button>Save networks</button></form>
+    <div class="panel"><h2>Previous configuration</h2>
+      <p>Restores the sources, offsets and client networks as they were before the last saved change. Reverting twice brings the change back.</p>
+      <button class="revert">Revert last change</button></div>
+  </section>
+
+  <section id="updates" class="page" hidden>
+    <div class="panel"><h2>Pending updates</h2>
+      <p>Installing updates never removes packages, and keeps your configuration files. “Held back” means that an update cannot be installed from this page, usually because it would remove another package.</p>
+      <p id="up_summary"></p>
+      <button id="up_check">Check for updates</button> <button id="up_install" disabled>Install updates…</button>
+      <div class="scroll"><table id="t_updates"></table></div></div>
+    <div class="panel" id="job" hidden><h2 id="job_title"></h2><pre id="job_log" tabindex="0"></pre><p id="job_result" role="status"></p></div>
+  </section>
+
+  <section id="alerts" class="page" hidden>
+    <div class="panel"><h2>Alerts</h2>
+      <p>Get a message when something goes wrong, and another when it is over. Telegram and email work separately, and each one gets every message. With both set up, you are still told if one of them fails.</p></div>
+    <div class="panel" id="al_on" hidden><h2>Telegram</h2>
+      <p id="al_state"></p>
+      <p>Send <code>/status</code> to the bot at any time to see how the server is doing, or <code>/help</code> for every command. It answers only this chat, and cannot change the server.</p>
+      <button data-test="telegram">Send a test message</button> <button data-off="telegram" class="quiet">Disconnect…</button></div>
+    <form class="panel" id="f_alert" method="post" hidden><h2>Telegram</h2>
+      <ol><li>In Telegram, open <b>@BotFather</b> and check that it has a blue tick. Send it <code>/newbot</code> and answer its questions.</li>
+        <li>BotFather replies with a token. Paste it here. It is stored on the server and never shown again.</li></ol>
+      <label>Bot token <input name="token" type="password" autocomplete="off" required></label>
+      <button>Continue</button>
+      <div id="al_code" hidden><p>3. In Telegram, open your new bot, press <b>Start</b>, and send it this code. It proves that the chat is yours.</p>
+        <p><strong id="al_num" class="code"></strong> <span id="al_until"></span></p>
+        <button type="button" id="al_done">I have sent the code</button></div></form>
+    <div class="panel" id="em_on" hidden><h2>Email</h2>
+      <p id="em_state"></p>
+      <button data-test="email">Send a test message</button> <button id="em_edit" class="quiet">Change settings</button> <button data-off="email" class="quiet">Disconnect…</button></div>
+    <form class="panel" id="f_email" method="post" hidden><h2>Email</h2>
+      <p>Your email provider lists these settings under “SMTP” or “outgoing mail”. A test message is sent first, and the settings are saved only if the mail server accepts it.</p>
+      <div class="pair"><label>Mail server <input name="host" placeholder="smtp.example.com" required autocapitalize="none" spellcheck="false"></label>
+        <label>Security <select name="security"><option value="tls">SSL/TLS (usually port 465)</option><option value="starttls">STARTTLS (usually port 587)</option><option value="none">None (local server, port 25)</option></select></label>
+        <label>Port <input name="port" type="number" min="1" max="65535" value="465" required></label></div>
+      <div class="pair"><label>User name <input name="username" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password"></label></div>
+      <p class="hint">Leave both empty if the mail server does not need a login. The password is stored on the server and never shown again. Use an app password if your provider offers one: Gmail needs one. Outlook.com and Hotmail accounts can receive alerts, but Microsoft does not let them send this way.</p>
+      <div class="pair"><label>From <input name="from" type="email" placeholder="ntp@example.com" required></label>
+        <label>To <input name="to" type="email" multiple placeholder="you@example.com" required></label></div>
+      <p class="hint">Separate several “To” addresses with commas, up to five.</p>
+      <button>Test and save</button> <button type="button" id="em_cancel" class="quiet" hidden>Cancel</button></form>
+    <div class="panel"><h2>What is reported</h2>
+      <p>Short glitches are ignored: each fault must last for the time shown. The dashboard shows the same faults at the top of the page.</p>
+      <div class="scroll"><table>
+        <tr><th>Fault</th><th>Reported after</th></tr>
+        <tr><td>The clock is not synchronised, or the time service has stopped</td><td>2 minutes</td></tr>
+        <tr><td>No PPS signal</td><td>2 minutes</td></tr>
+        <tr><td>The dashboard has stopped collecting data (message only)</td><td>3 minutes</td></tr>
+        <tr><td>No GPS data or no position fix</td><td>5 minutes</td></tr>
+        <tr><td>PPS is working, but the clock is not following it</td><td>10 minutes</td></tr>
+        <tr><td>A time source disagrees with the others</td><td>15 minutes</td></tr>
+        <tr><td>No internet time source can be used</td><td>15 minutes</td></tr>
+        <tr><td>The processor reaches 75 °C</td><td>1 minute</td></tr>
+        <tr><td>Less than 10% of the SD card is free</td><td>1 minute</td></tr></table></div>
+      <p class="hint">If the server loses power or its network connection, it cannot send a message. Telegram and email providers can read these messages, so the text never contains this server’s address or location.</p></div>
+  </section>
+
+  <section id="cert" class="page" hidden>
+    <div class="panel"><h2>Current certificate</h2>
+      <p>The certificate encrypts the connection to the dashboard and to this page, and proves to browsers that they have reached the right server.</p>
+      <p id="cert_note"></p>
+      <dl id="cert_info"></dl>
+      <button id="cert_download" class="quiet">Download certificate</button></div>
+    <p id="le_error" class="notice" hidden></p>
+    <div class="panel" id="le_on" hidden><h2>Let’s Encrypt</h2>
+      <p id="le_state"></p>
+      <button id="le_edit" class="quiet">Change settings</button> <button id="le_off" class="quiet">Turn off automatic renewal…</button></div>
+    <form class="panel" id="f_le" method="post"><h2>Let’s Encrypt</h2>
+      <p>Get a free certificate that browsers trust, and renew it automatically. Let’s Encrypt checks that you control the domain by looking for a DNS record, which this server creates and removes through your DNS provider. Nothing needs to be reachable from the internet.</p>
+      <dl><dt>Name</dt><dd id="le_names"></dd><dt>Key type</dt><dd>ECDSA P-256</dd></dl>
+      <p class="hint">The name and key type are fixed and cannot be changed here. The name is the address that this site answers to, and is set when the server is deployed.</p>
+      <label>DNS provider <select name="provider"></select></label>
+      <p class="hint" id="le_hint"></p>
+      <div id="le_fields"></div>
+      <details id="le_more"><summary>More settings (optional)</summary><div id="le_extra"></div></details>
+      <p class="hint">These credentials are stored on the server, where only root can read them. They are never shown again or written to the audit log. The certificate’s name will appear in public certificate logs.</p>
+      <p><label class="inline"><input type="checkbox" name="agree" required> <span>I agree to the <a href="https://letsencrypt.org/repository/" target="_blank" rel="noreferrer">Let’s Encrypt Subscriber Agreement</a></span></label></p>
+      <button>Get certificate…</button> <button type="button" id="le_cancel" class="quiet" hidden>Cancel</button></form>
+    <div class="panel" id="le_busy" hidden><h2>Let’s Encrypt</h2><p>The certificate is being requested. This usually takes one or two minutes, and up to ten with a slow DNS provider. You can leave this page.</p></div>
+    <div class="panel"><h2>Request a certificate</h2>
+      <p>This creates a private key that stays on the server, and a certificate signing request (CSR). Give the request to a certificate authority, then upload the certificate that it returns.</p>
+      <div class="row"><label class="inline">Key type <select id="csr_type"><option value="ec">EC P-256 (recommended)</option><option value="rsa">RSA 3072 (older systems)</option></select></label>
+        <button id="csr_make">Create request</button></div>
+      <div id="csr_box" hidden><p>This request is waiting for its certificate.</p><pre id="csr_text" tabindex="0"></pre>
+        <button id="csr_download" class="quiet">Download request</button></div></div>
+    <form class="panel" id="f_cert"><h2>Upload a certificate</h2>
+      <p>Use a certificate from your own or a public certificate authority. Files must be in PEM format. Include any intermediate certificates in the certificate file. If the web server does not accept the new certificate, the previous one is restored.</p>
+      <label>Certificate and chain <input type="file" name="cert_file" accept=".pem,.crt,.cer,.txt"></label>
+      <label>or paste it here <textarea name="certificate" rows="5" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----"></textarea></label>
+      <label>Private key <input type="file" name="key_file" accept=".pem,.key,.txt"></label>
+      <p class="hint">The key must not have a passphrase. Leave this empty if the certificate was requested above, because the key is already on the server. Keys are never shown again or written to the audit log.</p>
+      <button>Install certificate…</button></form>
+    <div class="panel"><h2>Self-signed certificate</h2>
+      <p>This works without a certificate authority and lasts 825 days, but browsers show a warning until you trust it on each device. It replaces the current certificate.</p>
+      <button id="cert_self">Create self-signed certificate…</button></div>
+  </section>
+
+  <section id="account" class="page" hidden>
+    <form class="panel" id="f_password" method="post"><h2>Change your password</h2>
+      <p>This is your password for the admin site, not for SSH. Use 12 to 256 characters. Changing it logs you out everywhere else.</p>
+      <input name="user" autocomplete="username" hidden>
+      <label>Current password <input name="current" type="password" autocomplete="current-password" required></label>
+      <label>New password <input name="new" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+      <label>New password again <input name="again" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+      <button>Change password</button>
+      <p class="hint">Forgotten your password? Run <code>sudo ntpdash-passwd &lt;name&gt;</code> on the server to set a new one.</p></form>
+  </section>
+
+  <section id="audit" class="page" hidden>
+    <div class="panel"><h2>Audit Log</h2><p>Every login and every change made from this page, newest first. Entries are kept for two years. Times are in UTC.</p>
+      <div class="row"><label class="inline">Show <select id="au_count"><option>20</option><option selected>50</option><option>100</option><option>250</option></select></label>
+        <button id="au_back" class="quiet" disabled>Back</button> <button id="au_next" class="quiet" disabled>Next</button> <span id="au_range" class="dim" role="status"></span>
+        <button id="au_clear" class="danger">Clear Log…</button></div>
+      <p id="au_usage" class="hint"></p>
+      <div class="scroll tall" tabindex="0"><table id="t_audit"></table></div></div>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog">
+  <h2 id="dlg_title"></h2><p id="dlg_text"></p>
+  <label id="dlg_pw">Admin dashboard password <input type="password" autocomplete="current-password"></label>
+  <pre id="dlg_pre" tabindex="0"></pre>
+  <div class="row"><button value="ok" id="dlg_ok"></button><button value="cancel" class="quiet" id="dlg_cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<script src="/chart.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

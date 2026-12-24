@@ -1,0 +1,11 @@
+[Unit]
+Description=NTP admin web socket (nginx only)
+
+[Socket]
+ListenStream=/run/ntpdash-admin.sock
+SocketUser=root
+SocketGroup=www-data
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

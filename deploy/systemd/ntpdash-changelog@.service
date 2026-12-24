@@ -1,0 +1,14 @@
+[Unit]
+Description=Fetch the changelog of %I for the NTP admin page
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+Environment=LC_ALL=C.UTF-8
+ExecStart=/usr/bin/apt-get changelog %I
+StandardOutput=truncate:/var/lib/ntpdash/jobs/changelog.log
+StandardError=inherit
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=40

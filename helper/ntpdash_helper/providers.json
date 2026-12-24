@@ -1,0 +1,5026 @@
+{
+ "onecloudru": {
+  "name": "1cloud.ru",
+  "url": "https://go-acme.github.io/lego/dns/onecloudru/",
+  "hint": null,
+  "wait": "ONECLOUDRU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ONECLOUDRU_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "com35": {
+  "name": "35.com/三五互联",
+  "url": "https://go-acme.github.io/lego/dns/com35/",
+  "hint": null,
+  "wait": "COM35_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "COM35_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "COM35_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "dns51": {
+  "name": "51DNS",
+  "url": "https://go-acme.github.io/lego/dns/dns51/",
+  "hint": null,
+  "wait": "DNS51_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNS51_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "DNS51_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "abion": {
+  "name": "Abion",
+  "url": "https://go-acme.github.io/lego/dns/abion/",
+  "hint": null,
+  "wait": "ABION_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ABION_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "active24": {
+  "name": "Active24",
+  "url": "https://go-acme.github.io/lego/dns/active24/",
+  "hint": null,
+  "wait": "ACTIVE24_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ACTIVE24_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "ACTIVE24_SECRET",
+    "about": "Secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "edgedns": {
+  "name": "Akamai EdgeDNS",
+  "url": "https://go-acme.github.io/lego/dns/edgedns/",
+  "hint": null,
+  "wait": "AKAMAI_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AKAMAI_ACCESS_TOKEN",
+    "about": "Access token",
+    "kind": "secret"
+   },
+   {
+    "name": "AKAMAI_CLIENT_SECRET",
+    "about": "Client secret",
+    "kind": "secret"
+   },
+   {
+    "name": "AKAMAI_CLIENT_TOKEN",
+    "about": "Client token",
+    "kind": "secret"
+   },
+   {
+    "name": "AKAMAI_HOST",
+    "about": "API host",
+    "kind": "text"
+   },
+   {
+    "name": "AKAMAI_ACCOUNT_SWITCH_KEY",
+    "about": "Target account ID when the DNS zone and credentials belong to different accounts",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "alidns": {
+  "name": "Alibaba Cloud DNS",
+  "url": "https://go-acme.github.io/lego/dns/alidns/",
+  "hint": null,
+  "wait": "ALICLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ALICLOUD_ACCESS_KEY",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "ALICLOUD_RAM_ROLE",
+    "about": "Your instance RAM role (https://www.alibabacloud.com/help/en/ecs/user-guide/attach-an-instance-ram-role-to-an-ecs-instance)",
+    "kind": "text"
+   },
+   {
+    "name": "ALICLOUD_SECRET_KEY",
+    "about": "Access Key secret",
+    "kind": "secret"
+   },
+   {
+    "name": "ALICLOUD_SECURITY_TOKEN",
+    "about": "STS Security Token (optional)",
+    "kind": "secret"
+   },
+   {
+    "name": "ALICLOUD_LINE",
+    "about": "Line (Default: default)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "ALICLOUD_REGION_ID",
+    "about": "Region ID (Default: cn-hangzhou)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "aliesa": {
+  "name": "AlibabaCloud ESA",
+  "url": "https://go-acme.github.io/lego/dns/aliesa/",
+  "hint": null,
+  "wait": "ALIESA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ALIESA_ACCESS_KEY",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "ALIESA_RAM_ROLE",
+    "about": "Your instance RAM role (https://www.alibabacloud.com/help/en/ecs/user-guide/attach-an-instance-ram-role-to-an-ecs-instance)",
+    "kind": "text"
+   },
+   {
+    "name": "ALIESA_SECRET_KEY",
+    "about": "Access Key secret",
+    "kind": "secret"
+   },
+   {
+    "name": "ALIESA_SECURITY_TOKEN",
+    "about": "STS Security Token (optional)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "allinkl": {
+  "name": "all-inkl",
+  "url": "https://go-acme.github.io/lego/dns/allinkl/",
+  "hint": null,
+  "wait": "ALL_INKL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ALL_INKL_LOGIN",
+    "about": "KAS login",
+    "kind": "text"
+   },
+   {
+    "name": "ALL_INKL_PASSWORD",
+    "about": "KAS password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "alwaysdata": {
+  "name": "Alwaysdata",
+  "url": "https://go-acme.github.io/lego/dns/alwaysdata/",
+  "hint": null,
+  "wait": "ALWAYSDATA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ALWAYSDATA_API_KEY",
+    "about": "API Key",
+    "kind": "secret"
+   },
+   {
+    "name": "ALWAYSDATA_ACCOUNT",
+    "about": "Account name",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "lightsail": {
+  "name": "Amazon Lightsail",
+  "url": "https://go-acme.github.io/lego/dns/lightsail/",
+  "hint": null,
+  "wait": "LIGHTSAIL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AWS_ACCESS_KEY_ID",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "AWS_SECRET_ACCESS_KEY",
+    "about": "Secret access key",
+    "kind": "secret"
+   },
+   {
+    "name": "DNS_ZONE",
+    "about": "Domain name of the DNS zone",
+    "kind": "text"
+   }
+  ]
+ },
+ "route53": {
+  "name": "Amazon Route 53",
+  "url": "https://go-acme.github.io/lego/dns/route53/",
+  "hint": null,
+  "wait": "AWS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AWS_ACCESS_KEY_ID",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "AWS_ASSUME_ROLE_ARN",
+    "about": "Managed by the AWS Role ARN",
+    "kind": "text"
+   },
+   {
+    "name": "AWS_EXTERNAL_ID",
+    "about": "Managed by STS AssumeRole API operation",
+    "kind": "text"
+   },
+   {
+    "name": "AWS_HOSTED_ZONE_ID",
+    "about": "Override the hosted zone ID.",
+    "kind": "text"
+   },
+   {
+    "name": "AWS_REGION",
+    "about": "Managed by the AWS client",
+    "kind": "text"
+   },
+   {
+    "name": "AWS_SECRET_ACCESS_KEY",
+    "about": "Secret access key",
+    "kind": "secret"
+   },
+   {
+    "name": "AWS_WAIT_FOR_RECORD_SETS_CHANGED",
+    "about": "Wait for changes to be INSYNC (it can be unstable)",
+    "kind": "text"
+   },
+   {
+    "name": "AWS_PRIVATE_ZONE",
+    "about": "Set to true to use private zones only (default: use public zones only)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "anexia": {
+  "name": "Anexia CloudDNS",
+  "url": "https://go-acme.github.io/lego/dns/anexia/",
+  "hint": null,
+  "wait": "ANEXIA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ANEXIA_TOKEN",
+    "about": "API token for Anexia Engine",
+    "kind": "secret"
+   },
+   {
+    "name": "ANEXIA_API_URL",
+    "about": "API endpoint URL (default: https://engine.anexia-it.com)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "safedns": {
+  "name": "ANS SafeDNS",
+  "url": "https://go-acme.github.io/lego/dns/safedns/",
+  "hint": null,
+  "wait": "SAFEDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SAFEDNS_AUTH_TOKEN",
+    "about": "Authentication token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "artfiles": {
+  "name": "ArtFiles",
+  "url": "https://go-acme.github.io/lego/dns/artfiles/",
+  "hint": null,
+  "wait": "ARTFILES_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ARTFILES_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "ARTFILES_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   },
+   {
+    "name": "ARTFILES_SERVER_NAME",
+    "about": "Your server name (Default: dcp)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "arvancloud": {
+  "name": "ArvanCloud",
+  "url": "https://go-acme.github.io/lego/dns/arvancloud/",
+  "hint": null,
+  "wait": "ARVANCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ARVANCLOUD_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "auroradns": {
+  "name": "Aurora DNS",
+  "url": "https://go-acme.github.io/lego/dns/auroradns/",
+  "hint": null,
+  "wait": "AURORA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AURORA_API_KEY",
+    "about": "API key or username to used",
+    "kind": "secret"
+   },
+   {
+    "name": "AURORA_SECRET",
+    "about": "Secret password to be used",
+    "kind": "secret"
+   },
+   {
+    "name": "AURORA_ENDPOINT",
+    "about": "API endpoint URL",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "autodns": {
+  "name": "Autodns",
+  "url": "https://go-acme.github.io/lego/dns/autodns/",
+  "hint": null,
+  "wait": "AUTODNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AUTODNS_API_PASSWORD",
+    "about": "User Password",
+    "kind": "secret"
+   },
+   {
+    "name": "AUTODNS_API_USER",
+    "about": "Username",
+    "kind": "text"
+   },
+   {
+    "name": "AUTODNS_CONTEXT",
+    "about": "API context (4 for production, 1 for testing. Defaults to 4)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "AUTODNS_ENDPOINT",
+    "about": "API endpoint URL, defaults to https://api.autodns.com/v1/",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "axelname": {
+  "name": "Axelname",
+  "url": "https://go-acme.github.io/lego/dns/axelname/",
+  "hint": null,
+  "wait": "AXELNAME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AXELNAME_NICKNAME",
+    "about": "Account nickname",
+    "kind": "text"
+   },
+   {
+    "name": "AXELNAME_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "azion": {
+  "name": "Azion",
+  "url": "https://go-acme.github.io/lego/dns/azion/",
+  "hint": null,
+  "wait": "AZION_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AZION_PERSONAL_TOKEN",
+    "about": "Your Azion personal token.",
+    "kind": "secret"
+   },
+   {
+    "name": "AZION_PAGE_SIZE",
+    "about": "The page size for the API request (Default: 50)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "azuredns": {
+  "name": "Azure DNS",
+  "url": "https://go-acme.github.io/lego/dns/azuredns/",
+  "hint": null,
+  "wait": "AZURE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "AZURE_CLIENT_CERTIFICATE_PATH",
+    "about": "Client certificate path",
+    "kind": "file"
+   },
+   {
+    "name": "AZURE_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "AZURE_CLIENT_SECRET",
+    "about": "Client secret",
+    "kind": "secret"
+   },
+   {
+    "name": "AZURE_TENANT_ID",
+    "about": "Tenant ID",
+    "kind": "text"
+   },
+   {
+    "name": "AZURE_AUTH_METHOD",
+    "about": "Specify which authentication method to use",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "AZURE_ENVIRONMENT",
+    "about": "Azure environment, one of: public, usgovernment, and china",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "AZURE_PRIVATE_ZONE",
+    "about": "Set to true to use Azure Private DNS Zones and not public",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "AZURE_RESOURCE_GROUP",
+    "about": "DNS zone resource group",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "AZURE_SERVICEDISCOVERY_FILTER",
+    "about": "Advanced ServiceDiscovery filter using Kusto query condition",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "AZURE_SUBSCRIPTION_ID",
+    "about": "DNS zone subscription ID",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "AZURE_ZONE_NAME",
+    "about": "Zone name to use inside Azure DNS service to add the TXT record in",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "baiducloud": {
+  "name": "Baidu Cloud",
+  "url": "https://go-acme.github.io/lego/dns/baiducloud/",
+  "hint": null,
+  "wait": "BAIDUCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BAIDUCLOUD_ACCESS_KEY_ID",
+    "about": "Access key",
+    "kind": "secret"
+   },
+   {
+    "name": "BAIDUCLOUD_SECRET_ACCESS_KEY",
+    "about": "Secret access key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "beget": {
+  "name": "Beget.com",
+  "url": "https://go-acme.github.io/lego/dns/beget/",
+  "hint": null,
+  "wait": "BEGET_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BEGET_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "BEGET_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   }
+  ]
+ },
+ "binarylane": {
+  "name": "Binary Lane",
+  "url": "https://go-acme.github.io/lego/dns/binarylane/",
+  "hint": null,
+  "wait": "BINARYLANE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BINARYLANE_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "bindman": {
+  "name": "Bindman",
+  "url": "https://go-acme.github.io/lego/dns/bindman/",
+  "hint": null,
+  "wait": "BINDMAN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BINDMAN_MANAGER_ADDRESS",
+    "about": "The server URL, should have scheme, hostname, and port (if required) of the Bindman-DNS Manager server",
+    "kind": "text"
+   }
+  ]
+ },
+ "bluecat": {
+  "name": "Bluecat",
+  "url": "https://go-acme.github.io/lego/dns/bluecat/",
+  "hint": null,
+  "wait": "BLUECAT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BLUECAT_CONFIG_NAME",
+    "about": "Configuration name",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECAT_DNS_VIEW",
+    "about": "External DNS View Name",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECAT_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "BLUECAT_SERVER_URL",
+    "about": "The server URL, should have scheme, hostname, and port (if required) of the authoritative Bluecat BAM serve",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECAT_USER_NAME",
+    "about": "API username",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECAT_SKIP_DEPLOY",
+    "about": "Skip deployments",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "bluecatv2": {
+  "name": "Bluecat v2",
+  "url": "https://go-acme.github.io/lego/dns/bluecatv2/",
+  "hint": null,
+  "wait": "BLUECATV2_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BLUECATV2_CONFIG_NAME",
+    "about": "Configuration name",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECATV2_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "BLUECATV2_SERVER_URL",
+    "about": "The server URL: it should have a scheme, hostname, and port (if required) of the authoritative Bluecat BAM serve",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECATV2_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECATV2_VIEW_NAME",
+    "about": "DNS View Name",
+    "kind": "text"
+   },
+   {
+    "name": "BLUECATV2_SKIP_DEPLOY",
+    "about": "Skip quick deployments",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "bookmyname": {
+  "name": "BookMyName",
+  "url": "https://go-acme.github.io/lego/dns/bookmyname/",
+  "hint": null,
+  "wait": "BOOKMYNAME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BOOKMYNAME_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "BOOKMYNAME_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "bunny": {
+  "name": "Bunny",
+  "url": "https://go-acme.github.io/lego/dns/bunny/",
+  "hint": null,
+  "wait": "BUNNY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "BUNNY_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "checkdomain": {
+  "name": "Checkdomain",
+  "url": "https://go-acme.github.io/lego/dns/checkdomain/",
+  "hint": null,
+  "wait": "CHECKDOMAIN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CHECKDOMAIN_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "CHECKDOMAIN_ENDPOINT",
+    "about": "API endpoint URL, defaults to https://api.checkdomain.de",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "civo": {
+  "name": "Civo",
+  "url": "https://go-acme.github.io/lego/dns/civo/",
+  "hint": null,
+  "wait": "CIVO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CIVO_TOKEN",
+    "about": "Authentication token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "cloudru": {
+  "name": "Cloud.ru (DEPRECATED)",
+  "url": "https://go-acme.github.io/lego/dns/cloudru/",
+  "hint": null,
+  "wait": "CLOUDRU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CLOUDRU_KEY_ID",
+    "about": "Key ID (login)",
+    "kind": "secret"
+   },
+   {
+    "name": "CLOUDRU_SECRET",
+    "about": "Key Secret",
+    "kind": "secret"
+   },
+   {
+    "name": "CLOUDRU_SERVICE_INSTANCE_ID",
+    "about": "Service Instance ID (parentId)",
+    "kind": "text"
+   }
+  ]
+ },
+ "cloudruevolution": {
+  "name": "Cloud.ru Evolution",
+  "url": "https://go-acme.github.io/lego/dns/cloudruevolution/",
+  "hint": null,
+  "wait": "CLOUDRU_EVOLUTION_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CLOUDRU_EVOLUTION_KEY_ID",
+    "about": "IAM API key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "CLOUDRU_EVOLUTION_PROJECT_ID",
+    "about": "Cloud.ru project UUID",
+    "kind": "text"
+   },
+   {
+    "name": "CLOUDRU_EVOLUTION_SECRET",
+    "about": "IAM API key secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "clouddns": {
+  "name": "CloudDNS",
+  "url": "https://go-acme.github.io/lego/dns/clouddns/",
+  "hint": null,
+  "wait": "CLOUDDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CLOUDDNS_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "CLOUDDNS_EMAIL",
+    "about": "Account email",
+    "kind": "text"
+   },
+   {
+    "name": "CLOUDDNS_PASSWORD",
+    "about": "Account password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "cloudflare": {
+  "name": "Cloudflare",
+  "url": "https://go-acme.github.io/lego/dns/cloudflare/",
+  "hint": "In Cloudflare, open My Profile, API Tokens, and create a token with the permissions “Zone, DNS, Edit” and “Zone, Zone, Read”, limited to this domain.",
+  "wait": "CLOUDFLARE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CF_DNS_API_TOKEN",
+    "about": "API token with DNS:Edit permission",
+    "kind": "secret"
+   },
+   {
+    "name": "CF_API_EMAIL",
+    "about": "Account email",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "CF_API_KEY",
+    "about": "API key",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "CF_ZONE_API_TOKEN",
+    "about": "API token with Zone:Read permission",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "CLOUDFLARE_BASE_URL",
+    "about": "API base URL (Default: https://api.cloudflare.com/client/v4)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "cloudns": {
+  "name": "ClouDNS",
+  "url": "https://go-acme.github.io/lego/dns/cloudns/",
+  "hint": null,
+  "wait": "CLOUDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CLOUDNS_AUTH_ID",
+    "about": "The API user ID",
+    "kind": "secret"
+   },
+   {
+    "name": "CLOUDNS_AUTH_PASSWORD",
+    "about": "The password for API user ID",
+    "kind": "secret"
+   },
+   {
+    "name": "CLOUDNS_SUB_AUTH_ID",
+    "about": "The API sub user ID",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "cloudpress": {
+  "name": "CloudPress",
+  "url": "https://go-acme.github.io/lego/dns/cloudpress/",
+  "hint": null,
+  "wait": "CLOUDPRESS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CLOUDPRESS_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "CLOUDPRESS_BASE_URL",
+    "about": "API URL",
+    "kind": "text"
+   },
+   {
+    "name": "CLOUDPRESS_PACCOUNT_ID",
+    "about": "Account ID",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "comlaude": {
+  "name": "Com Laude",
+  "url": "https://go-acme.github.io/lego/dns/comlaude/",
+  "hint": null,
+  "wait": "COMLAUDE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "COMLAUDE_API_KEY",
+    "about": "API ley",
+    "kind": "secret"
+   },
+   {
+    "name": "COMLAUDE_GROUP_ID",
+    "about": "Group ID",
+    "kind": "text"
+   },
+   {
+    "name": "COMLAUDE_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "COMLAUDE_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "connbyte": {
+  "name": "Connbyte",
+  "url": "https://go-acme.github.io/lego/dns/connbyte/",
+  "hint": null,
+  "wait": "CONNBYTE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CONNBYTE_TOKEN",
+    "about": "Token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "conoha": {
+  "name": "ConoHa v2",
+  "url": "https://go-acme.github.io/lego/dns/conoha/",
+  "hint": null,
+  "wait": "CONOHA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CONOHA_API_PASSWORD",
+    "about": "The API password",
+    "kind": "secret"
+   },
+   {
+    "name": "CONOHA_API_USERNAME",
+    "about": "The API username",
+    "kind": "text"
+   },
+   {
+    "name": "CONOHA_TENANT_ID",
+    "about": "Tenant ID",
+    "kind": "text"
+   },
+   {
+    "name": "CONOHA_REGION",
+    "about": "The region (Default: tyo1)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "conohav3": {
+  "name": "ConoHa v3",
+  "url": "https://go-acme.github.io/lego/dns/conohav3/",
+  "hint": null,
+  "wait": "CONOHAV3_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CONOHAV3_API_PASSWORD",
+    "about": "The API password",
+    "kind": "secret"
+   },
+   {
+    "name": "CONOHAV3_API_USER_ID",
+    "about": "The API user ID",
+    "kind": "text"
+   },
+   {
+    "name": "CONOHAV3_TENANT_ID",
+    "about": "Tenant ID",
+    "kind": "text"
+   },
+   {
+    "name": "CONOHAV3_REGION",
+    "about": "The region (Default: c3j1)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "constellix": {
+  "name": "Constellix",
+  "url": "https://go-acme.github.io/lego/dns/constellix/",
+  "hint": null,
+  "wait": "CONSTELLIX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CONSTELLIX_API_KEY",
+    "about": "User API key",
+    "kind": "secret"
+   },
+   {
+    "name": "CONSTELLIX_SECRET_KEY",
+    "about": "User secret key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "contabo": {
+  "name": "Contabo",
+  "url": "https://go-acme.github.io/lego/dns/contabo/",
+  "hint": null,
+  "wait": "CONTABO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CONTABO_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "CONTABO_CLIENT_SECRET",
+    "about": "Client Secret",
+    "kind": "secret"
+   },
+   {
+    "name": "CONTABO_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "CONTABO_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "corenetworks": {
+  "name": "Core-Networks",
+  "url": "https://go-acme.github.io/lego/dns/corenetworks/",
+  "hint": null,
+  "wait": "CORENETWORKS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CORENETWORKS_LOGIN",
+    "about": "The username of the API account",
+    "kind": "text"
+   },
+   {
+    "name": "CORENETWORKS_PASSWORD",
+    "about": "The password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "cpanel": {
+  "name": "CPanel/WHM",
+  "url": "https://go-acme.github.io/lego/dns/cpanel/",
+  "hint": null,
+  "wait": "CPANEL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CPANEL_BASE_URL",
+    "about": "API server URL",
+    "kind": "text"
+   },
+   {
+    "name": "CPANEL_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "CPANEL_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   },
+   {
+    "name": "CPANEL_MODE",
+    "about": "Use cpanel API or WHM API (Default: cpanel)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "curanet": {
+  "name": "Curanet",
+  "url": "https://go-acme.github.io/lego/dns/curanet/",
+  "hint": null,
+  "wait": "CURANET_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CURANET_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "CURANET_CLIENT_SECRET",
+    "about": "Client secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "czechia": {
+  "name": "Czechia",
+  "url": "https://go-acme.github.io/lego/dns/czechia/",
+  "hint": null,
+  "wait": "CZECHIA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "CZECHIA_TOKEN",
+    "about": "Authorization token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dandomain": {
+  "name": "DanDomain",
+  "url": "https://go-acme.github.io/lego/dns/dandomain/",
+  "hint": null,
+  "wait": "DANDOMAIN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DANDOMAIN_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "DANDOMAIN_CLIENT_SECRET",
+    "about": "Client secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ddnss": {
+  "name": "DDnss (DynDNS Service)",
+  "url": "https://go-acme.github.io/lego/dns/ddnss/",
+  "hint": null,
+  "wait": "DDNSS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DDNSS_KEY",
+    "about": "Update key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "derak": {
+  "name": "Derak Cloud",
+  "url": "https://go-acme.github.io/lego/dns/derak/",
+  "hint": null,
+  "wait": "DERAK_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DERAK_API_KEY",
+    "about": "The API key",
+    "kind": "secret"
+   },
+   {
+    "name": "DERAK_WEBSITE_ID",
+    "about": "Force the zone/website ID",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "desec": {
+  "name": "deSEC.io",
+  "url": "https://go-acme.github.io/lego/dns/desec/",
+  "hint": null,
+  "wait": "DESEC_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DESEC_TOKEN",
+    "about": "Domain token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "designate": {
+  "name": "Designate DNSaaS for Openstack",
+  "url": "https://go-acme.github.io/lego/dns/designate/",
+  "hint": null,
+  "wait": "DESIGNATE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OS_APPLICATION_CREDENTIAL_ID",
+    "about": "Application credential ID",
+    "kind": "secret"
+   },
+   {
+    "name": "OS_APPLICATION_CREDENTIAL_NAME",
+    "about": "Application credential name",
+    "kind": "secret"
+   },
+   {
+    "name": "OS_APPLICATION_CREDENTIAL_SECRET",
+    "about": "Application credential secret",
+    "kind": "secret"
+   },
+   {
+    "name": "OS_AUTH_URL",
+    "about": "Identity endpoint URL",
+    "kind": "secret"
+   },
+   {
+    "name": "OS_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "OS_PROJECT_NAME",
+    "about": "Project name",
+    "kind": "text"
+   },
+   {
+    "name": "OS_REGION_NAME",
+    "about": "Region name",
+    "kind": "text"
+   },
+   {
+    "name": "OS_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   },
+   {
+    "name": "OS_USER_ID",
+    "about": "User ID",
+    "kind": "text"
+   },
+   {
+    "name": "DESIGNATE_ZONE_NAME",
+    "about": "The zone name to use in the OpenStack Project to manage TXT records.",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "OS_PROJECT_ID",
+    "about": "Project ID",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "OS_TENANT_NAME",
+    "about": "Tenant name (deprecated see OS_PROJECT_NAME and OS_PROJECT_ID)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "digitalocean": {
+  "name": "Digital Ocean",
+  "url": "https://go-acme.github.io/lego/dns/digitalocean/",
+  "hint": null,
+  "wait": "DO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DO_AUTH_TOKEN",
+    "about": "Authentication token",
+    "kind": "secret"
+   },
+   {
+    "name": "DO_API_URL",
+    "about": "The URL of the API",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "dinahosting": {
+  "name": "Dinahosting",
+  "url": "https://go-acme.github.io/lego/dns/dinahosting/",
+  "hint": null,
+  "wait": "DINAHOSTING_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DINAHOSTING_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "DINAHOSTING_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "directadmin": {
+  "name": "DirectAdmin",
+  "url": "https://go-acme.github.io/lego/dns/directadmin/",
+  "hint": null,
+  "wait": "DIRECTADMIN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DIRECTADMIN_API_URL",
+    "about": "URL of the API",
+    "kind": "text"
+   },
+   {
+    "name": "DIRECTADMIN_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "DIRECTADMIN_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   },
+   {
+    "name": "DIRECTADMIN_ZONE_NAME",
+    "about": "Zone name used to add the TXT record",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "dnsmadeeasy": {
+  "name": "DNS Made Easy",
+  "url": "https://go-acme.github.io/lego/dns/dnsmadeeasy/",
+  "hint": null,
+  "wait": "DNSMADEEASY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSMADEEASY_API_KEY",
+    "about": "The API key",
+    "kind": "secret"
+   },
+   {
+    "name": "DNSMADEEASY_API_SECRET",
+    "about": "The API Secret key",
+    "kind": "secret"
+   },
+   {
+    "name": "DNSMADEEASY_SANDBOX",
+    "about": "Activate the sandbox (boolean)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "dnsupdate": {
+  "name": "DNS Update (RFC2136)",
+  "url": "https://go-acme.github.io/lego/dns/dnsupdate/",
+  "hint": null,
+  "wait": "DNSUPDATE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSUPDATE_NAMESERVER",
+    "about": "Network address in the form \"host\" or \"host:port\"",
+    "kind": "text"
+   },
+   {
+    "name": "DNSUPDATE_TSIG_ALGORITHM",
+    "about": "TSIG algorithm. See miekg/dns#tsig.go for supported values. To disable TSIG authentication, leave the 'DNSUPDATE_TSIG_KEY' or 'DNSUPDATE_TSIG_SECRET' variables unset.",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_TSIG_FILE",
+    "about": "Path to a key file generated by tsig-keygen",
+    "kind": "file",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_TSIG_GSS_PASSWORD",
+    "about": "Kerberos password. The TSIG algorithm must be 'gss-tsig.'.",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_TSIG_GSS_REALM",
+    "about": "Kerberos realm. The TSIG algorithm must be 'gss-tsig.'.",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_TSIG_GSS_USERNAME",
+    "about": "Kerberos username. The TSIG algorithm must be 'gss-tsig.'.",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_TSIG_KEY",
+    "about": "Name of the secret key as defined in DNS server configuration. To disable TSIG authentication, leave the 'DNSUPDATE_TSIG_KEY' variable unset.",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_TSIG_SECRET",
+    "about": "Secret key payload. To disable TSIG authentication, leave the 'DNSUPDATE_TSIG_SECRET' variable unset.",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "DNSUPDATE_ZONES",
+    "about": "List of potential zones (separated by commas)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "dnsla": {
+  "name": "dns.la",
+  "url": "https://go-acme.github.io/lego/dns/dnsla/",
+  "hint": null,
+  "wait": "DNSLA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSLA_API_ID",
+    "about": "API ID",
+    "kind": "text"
+   },
+   {
+    "name": "DNSLA_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dnsservices": {
+  "name": "DNS.services",
+  "url": "https://go-acme.github.io/lego/dns/dnsservices/",
+  "hint": null,
+  "wait": "DNSSERVICES_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSSERVICES_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "DNSSERVICES_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "dnscale": {
+  "name": "DNScale",
+  "url": "https://go-acme.github.io/lego/dns/dnscale/",
+  "hint": null,
+  "wait": "DNSCALE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSCALE_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dnsexit": {
+  "name": "DNSExit",
+  "url": "https://go-acme.github.io/lego/dns/dnsexit/",
+  "hint": null,
+  "wait": "DNSEXIT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSEXIT_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dnshomede": {
+  "name": "dnsHome.de",
+  "url": "https://go-acme.github.io/lego/dns/dnshomede/",
+  "hint": null,
+  "wait": "DNSHOMEDE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSHOMEDE_CREDENTIALS",
+    "about": "Comma-separated list of domain:password credential pairs",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dnsimple": {
+  "name": "DNSimple",
+  "url": "https://go-acme.github.io/lego/dns/dnsimple/",
+  "hint": null,
+  "wait": "DNSIMPLE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSIMPLE_OAUTH_TOKEN",
+    "about": "OAuth token",
+    "kind": "secret"
+   },
+   {
+    "name": "DNSIMPLE_BASE_URL",
+    "about": "API endpoint URL",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "dnsmint": {
+  "name": "DNSMint",
+  "url": "https://go-acme.github.io/lego/dns/dnsmint/",
+  "hint": null,
+  "wait": "DNSMINT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DNSMINT_API_KEY",
+    "about": "API key with the dns01:write scope",
+    "kind": "secret"
+   }
+  ]
+ },
+ "domainchief": {
+  "name": "Domain Chief",
+  "url": "https://go-acme.github.io/lego/dns/domainchief/",
+  "hint": null,
+  "wait": "DOMAINCHIEF_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DOMAINCHIEF_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "DOMAINCHIEF_TEAM_SLUG",
+    "about": "Team slug",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "dode": {
+  "name": "Domain Offensive (do.de)",
+  "url": "https://go-acme.github.io/lego/dns/dode/",
+  "hint": null,
+  "wait": "DODE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DODE_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "domainmr": {
+  "name": "Domain.MR",
+  "url": "https://go-acme.github.io/lego/dns/domainmr/",
+  "hint": null,
+  "wait": "DOMAINMR_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DOMAINMR_LOGIN",
+    "about": "Login",
+    "kind": "text"
+   },
+   {
+    "name": "DOMAINMR_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "domeneshop": {
+  "name": "Domeneshop",
+  "url": "https://go-acme.github.io/lego/dns/domeneshop/",
+  "hint": null,
+  "wait": "DOMENESHOP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DOMENESHOP_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   },
+   {
+    "name": "DOMENESHOP_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dondominio": {
+  "name": "DonDominio/MrDomain",
+  "url": "https://go-acme.github.io/lego/dns/dondominio/",
+  "hint": null,
+  "wait": "DONDOMINIO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DONDOMINIO_API_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "DONDOMINIO_API_USER",
+    "about": "API user",
+    "kind": "text"
+   }
+  ]
+ },
+ "dreamhost": {
+  "name": "DreamHost",
+  "url": "https://go-acme.github.io/lego/dns/dreamhost/",
+  "hint": null,
+  "wait": "DREAMHOST_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DREAMHOST_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "duckdns": {
+  "name": "Duck DNS",
+  "url": "https://go-acme.github.io/lego/dns/duckdns/",
+  "hint": null,
+  "wait": "DUCKDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DUCKDNS_TOKEN",
+    "about": "Account token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dyn": {
+  "name": "Dyn",
+  "url": "https://go-acme.github.io/lego/dns/dyn/",
+  "hint": null,
+  "wait": "DYN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DYN_CUSTOMER_NAME",
+    "about": "Customer name",
+    "kind": "text"
+   },
+   {
+    "name": "DYN_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "DYN_USER_NAME",
+    "about": "User name",
+    "kind": "text"
+   }
+  ]
+ },
+ "dynadot": {
+  "name": "Dynadot",
+  "url": "https://go-acme.github.io/lego/dns/dynadot/",
+  "hint": null,
+  "wait": "DYNADOT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DYNADOT_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "DYNADOT_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "dyndnsfree": {
+  "name": "DynDnsFree.de",
+  "url": "https://go-acme.github.io/lego/dns/dyndnsfree/",
+  "hint": null,
+  "wait": "DYNDNSFREE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DYNDNSFREE_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "DYNDNSFREE_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "dynu": {
+  "name": "Dynu",
+  "url": "https://go-acme.github.io/lego/dns/dynu/",
+  "hint": null,
+  "wait": "DYNU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "DYNU_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "easydns": {
+  "name": "EasyDNS",
+  "url": "https://go-acme.github.io/lego/dns/easydns/",
+  "hint": null,
+  "wait": "EASYDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EASYDNS_KEY",
+    "about": "API Key",
+    "kind": "secret"
+   },
+   {
+    "name": "EASYDNS_TOKEN",
+    "about": "API Token",
+    "kind": "secret"
+   },
+   {
+    "name": "EASYDNS_ENDPOINT",
+    "about": "The endpoint URL of the API Server",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "edgecdnx": {
+  "name": "EdgeCDN-X",
+  "url": "https://go-acme.github.io/lego/dns/edgecdnx/",
+  "hint": null,
+  "wait": "EDGECDNX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EDGECDNX_API_KEY",
+    "about": "Project-scoped API key with Zone read and update permissions",
+    "kind": "secret"
+   },
+   {
+    "name": "EDGECDNX_PROJECT_ID",
+    "about": "Project resource ID",
+    "kind": "text"
+   },
+   {
+    "name": "EDGECDNX_API_URL",
+    "about": "API base URL (Default: https://api.edgecdnx.com)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "edgecenter": {
+  "name": "EdgeCenter",
+  "url": "https://go-acme.github.io/lego/dns/edgecenter/",
+  "hint": null,
+  "wait": "EDGECENTER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EDGECENTER_PERMANENT_API_TOKEN",
+    "about": "Permanent API token (https://edgecenter.ru/blog/permanent-api-token-explained/)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "efficientip": {
+  "name": "Efficient IP",
+  "url": "https://go-acme.github.io/lego/dns/efficientip/",
+  "hint": null,
+  "wait": "EFFICIENTIP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EFFICIENTIP_DNS_NAME",
+    "about": "DNS name (ex: dns.smart)",
+    "kind": "text"
+   },
+   {
+    "name": "EFFICIENTIP_HOSTNAME",
+    "about": "Hostname (ex: foo.example.com)",
+    "kind": "text"
+   },
+   {
+    "name": "EFFICIENTIP_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "EFFICIENTIP_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   },
+   {
+    "name": "EFFICIENTIP_INSECURE_SKIP_VERIFY",
+    "about": "Whether or not to verify EfficientIP API certificate",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "EFFICIENTIP_VIEW_NAME",
+    "about": "View name (ex: external)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "epik": {
+  "name": "Epik",
+  "url": "https://go-acme.github.io/lego/dns/epik/",
+  "hint": null,
+  "wait": "EPIK_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EPIK_SIGNATURE",
+    "about": "Epik API signature (https://registrar.epik.com/account/api-settings/)",
+    "kind": "text"
+   }
+  ]
+ },
+ "eurodns": {
+  "name": "EuroDNS",
+  "url": "https://go-acme.github.io/lego/dns/eurodns/",
+  "hint": null,
+  "wait": "EURODNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EURODNS_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "EURODNS_APP_ID",
+    "about": "Application ID",
+    "kind": "text"
+   }
+  ]
+ },
+ "euserv": {
+  "name": "EUserv",
+  "url": "https://go-acme.github.io/lego/dns/euserv/",
+  "hint": null,
+  "wait": "EUSERV_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EUSERV_EMAIL",
+    "about": "The customer email address. You can also use the customer id instead.",
+    "kind": "text"
+   },
+   {
+    "name": "EUSERV_ORDER_ID",
+    "about": "The order ID of the API contract that you want to use for this login session.",
+    "kind": "text"
+   },
+   {
+    "name": "EUSERV_PASSWORD",
+    "about": "The customer account password.",
+    "kind": "secret"
+   }
+  ]
+ },
+ "excedo": {
+  "name": "Excedo",
+  "url": "https://go-acme.github.io/lego/dns/excedo/",
+  "hint": null,
+  "wait": "EXCEDO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EXCEDO_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "EXCEDO_API_URL",
+    "about": "API base URL",
+    "kind": "text"
+   }
+  ]
+ },
+ "exoscale": {
+  "name": "Exoscale",
+  "url": "https://go-acme.github.io/lego/dns/exoscale/",
+  "hint": null,
+  "wait": "EXOSCALE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EXOSCALE_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "EXOSCALE_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   },
+   {
+    "name": "EXOSCALE_ENDPOINT",
+    "about": "API endpoint URL",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "f5xc": {
+  "name": "F5 XC",
+  "url": "https://go-acme.github.io/lego/dns/f5xc/",
+  "hint": null,
+  "wait": "F5XC_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "F5XC_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "F5XC_GROUP_NAME",
+    "about": "Group name",
+    "kind": "text"
+   },
+   {
+    "name": "F5XC_TENANT_NAME",
+    "about": "XC Tenant shortname",
+    "kind": "text"
+   },
+   {
+    "name": "F5XC_SERVER",
+    "about": "Server domain (Default: console.ves.volterra.io)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "feno": {
+  "name": "FENO",
+  "url": "https://go-acme.github.io/lego/dns/feno/",
+  "hint": null,
+  "wait": "FENO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "FENO_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "fornex": {
+  "name": "Fornex",
+  "url": "https://go-acme.github.io/lego/dns/fornex/",
+  "hint": null,
+  "wait": "FORNEX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "FORNEX_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "freemyip": {
+  "name": "freemyip.com",
+  "url": "https://go-acme.github.io/lego/dns/freemyip/",
+  "hint": null,
+  "wait": "FREEMYIP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "FREEMYIP_TOKEN",
+    "about": "Account token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "namesurfer": {
+  "name": "FusionLayer NameSurfer",
+  "url": "https://go-acme.github.io/lego/dns/namesurfer/",
+  "hint": null,
+  "wait": "NAMESURFER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NAMESURFER_API_KEY",
+    "about": "API key name",
+    "kind": "secret"
+   },
+   {
+    "name": "NAMESURFER_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   },
+   {
+    "name": "NAMESURFER_BASE_URL",
+    "about": "The base URL of NameSurfer API (jsonrpc10) endpoint URL (e.g., https://foo.example.com:8443/API/NSService_10)",
+    "kind": "text"
+   },
+   {
+    "name": "NAMESURFER_INSECURE_SKIP_VERIFY",
+    "about": "Whether to verify the API certificate",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "NAMESURFER_VIEW",
+    "about": "DNS view name (optional, default: empty string)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "gcore": {
+  "name": "G-Core",
+  "url": "https://go-acme.github.io/lego/dns/gcore/",
+  "hint": null,
+  "wait": "GCORE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GCORE_PERMANENT_API_TOKEN",
+    "about": "Permanent API token (https://gcore.com/blog/permanent-api-token-explained/)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ghostingcz": {
+  "name": "G-Hosting",
+  "url": "https://go-acme.github.io/lego/dns/ghostingcz/",
+  "hint": null,
+  "wait": "GHOSTINGCZ_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GHOSTINGCZ_LOGIN",
+    "about": "Login",
+    "kind": "text"
+   },
+   {
+    "name": "GHOSTINGCZ_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ghostingrs": {
+  "name": "G-Hosting Serbia",
+  "url": "https://go-acme.github.io/lego/dns/ghostingrs/",
+  "hint": null,
+  "wait": "GHOSTINGRS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GHOSTINGRS_LOGIN",
+    "about": "Login",
+    "kind": "text"
+   },
+   {
+    "name": "GHOSTINGRS_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "gandi": {
+  "name": "Gandi",
+  "url": "https://go-acme.github.io/lego/dns/gandi/",
+  "hint": null,
+  "wait": "GANDI_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GANDI_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "gandiv5": {
+  "name": "Gandi Live DNS (v5)",
+  "url": "https://go-acme.github.io/lego/dns/gandiv5/",
+  "hint": null,
+  "wait": "GANDIV5_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GANDIV5_API_KEY",
+    "about": "API key (Deprecated)",
+    "kind": "secret"
+   },
+   {
+    "name": "GANDIV5_PERSONAL_ACCESS_TOKEN",
+    "about": "Personal Access Token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "gehirn": {
+  "name": "Gehirn",
+  "url": "https://go-acme.github.io/lego/dns/gehirn/",
+  "hint": null,
+  "wait": "GEHIRN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GEHIRN_TOKEN_ID",
+    "about": "Token ID",
+    "kind": "secret"
+   },
+   {
+    "name": "GEHIRN_TOKEN_SECRET",
+    "about": "Token secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "gigahostno": {
+  "name": "Gigahost.no",
+  "url": "https://go-acme.github.io/lego/dns/gigahostno/",
+  "hint": null,
+  "wait": "GIGAHOSTNO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GIGAHOSTNO_API_KEY",
+    "about": "API key (optionnal of GIGAHOSTNO_USERNAME and GIGAHOSTNO_PASSWORD are defined)",
+    "kind": "secret"
+   },
+   {
+    "name": "GIGAHOSTNO_PASSWORD",
+    "about": "Password (optional if GIGAHOSTNO_API_KEY is defined)",
+    "kind": "secret"
+   },
+   {
+    "name": "GIGAHOSTNO_USERNAME",
+    "about": "Username (optional if GIGAHOSTNO_API_KEY is defined)",
+    "kind": "text"
+   },
+   {
+    "name": "GIGAHOSTNO_SECRET",
+    "about": "TOTP secret (Only usable with username/password)",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "glesys": {
+  "name": "Glesys",
+  "url": "https://go-acme.github.io/lego/dns/glesys/",
+  "hint": null,
+  "wait": "GLESYS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GLESYS_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "GLESYS_API_USER",
+    "about": "API user",
+    "kind": "text"
+   }
+  ]
+ },
+ "gname": {
+  "name": "Gname",
+  "url": "https://go-acme.github.io/lego/dns/gname/",
+  "hint": null,
+  "wait": "GNAME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GNAME_APP_ID",
+    "about": "App ID",
+    "kind": "text"
+   },
+   {
+    "name": "GNAME_APP_KEY",
+    "about": "App key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "godaddy": {
+  "name": "Go Daddy (DEPRECATED)",
+  "url": "https://go-acme.github.io/lego/dns/godaddy/",
+  "hint": null,
+  "wait": "GODADDY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GODADDY_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "GODADDY_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "godaddyv3": {
+  "name": "Go Daddy v3",
+  "url": "https://go-acme.github.io/lego/dns/godaddyv3/",
+  "hint": null,
+  "wait": "GODADDYV3_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GODADDYV3_PERSONAL_ACCESS_TOKEN",
+    "about": "Personal Access Token (PAT)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "gcloud": {
+  "name": "Google Cloud",
+  "url": "https://go-acme.github.io/lego/dns/gcloud/",
+  "hint": null,
+  "wait": "GCE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GCE_PROJECT",
+    "about": "Project name (by default, the project name is auto-detected by using the metadata service)",
+    "kind": "text"
+   },
+   {
+    "name": "GCE_SERVICE_ACCOUNT_FILE",
+    "about": "Account file path",
+    "kind": "file"
+   },
+   {
+    "name": "GCE_ACCESS_TOKEN",
+    "about": "The OAuth2 access token used by the client to authenticate against the Google Cloud API.",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "GCE_ALLOW_PRIVATE_ZONE",
+    "about": "Allows requested domain to be in private DNS zone, works only with a private ACME server (by default: false)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "GCE_IMPERSONATE_SERVICE_ACCOUNT",
+    "about": "Service account email to impersonate",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "GCE_ZONE_ID",
+    "about": "Allows to skip the automatic detection of the zone",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "gravity": {
+  "name": "Gravity",
+  "url": "https://go-acme.github.io/lego/dns/gravity/",
+  "hint": null,
+  "wait": "GRAVITY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GRAVITY_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "GRAVITY_SERVER_URL",
+    "about": "URL of the server",
+    "kind": "text"
+   },
+   {
+    "name": "GRAVITY_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "gyro": {
+  "name": "Gyro",
+  "url": "https://go-acme.github.io/lego/dns/gyro/",
+  "hint": null,
+  "wait": "GYRO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "GYRO_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "hetzner": {
+  "name": "Hetzner",
+  "url": "https://go-acme.github.io/lego/dns/hetzner/",
+  "hint": null,
+  "wait": "HETZNER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HETZNER_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "hostingde": {
+  "name": "Hosting.de",
+  "url": "https://go-acme.github.io/lego/dns/hostingde/",
+  "hint": null,
+  "wait": "HOSTINGDE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HOSTINGDE_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "HOSTINGDE_ZONE_NAME",
+    "about": "Zone name in ACE format",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "hostingnl": {
+  "name": "Hosting.nl",
+  "url": "https://go-acme.github.io/lego/dns/hostingnl/",
+  "hint": null,
+  "wait": "HOSTINGNL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HOSTINGNL_API_KEY",
+    "about": "The API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "hostinger": {
+  "name": "Hostinger",
+  "url": "https://go-acme.github.io/lego/dns/hostinger/",
+  "hint": null,
+  "wait": "HOSTINGER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HOSTINGER_API_TOKEN",
+    "about": "API Token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "hosttech": {
+  "name": "Hosttech",
+  "url": "https://go-acme.github.io/lego/dns/hosttech/",
+  "hint": null,
+  "wait": "HOSTTECH_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HOSTTECH_API_KEY",
+    "about": "API login",
+    "kind": "secret"
+   },
+   {
+    "name": "HOSTTECH_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "hostup": {
+  "name": "HostUp",
+  "url": "https://go-acme.github.io/lego/dns/hostup/",
+  "hint": null,
+  "wait": "HOSTUP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HOSTUP_API_KEY",
+    "about": "API token (required scopes: read:dns, write:dns, read:domains)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "httpreq": {
+  "name": "HTTP request",
+  "url": "https://go-acme.github.io/lego/dns/httpreq/",
+  "hint": null,
+  "wait": "HTTPREQ_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HTTPREQ_ENDPOINT",
+    "about": "The URL of the server",
+    "kind": "text"
+   },
+   {
+    "name": "HTTPREQ_MODE",
+    "about": "'RAW', none",
+    "kind": "text"
+   },
+   {
+    "name": "HTTPREQ_PASSWORD",
+    "about": "Basic authentication password",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "HTTPREQ_USERNAME",
+    "about": "Basic authentication username",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "httpnet": {
+  "name": "http.net",
+  "url": "https://go-acme.github.io/lego/dns/httpnet/",
+  "hint": null,
+  "wait": "HTTPNET_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HTTPNET_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "HTTPNET_ZONE_NAME",
+    "about": "Zone name in ACE format",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "huaweicloud": {
+  "name": "Huawei Cloud",
+  "url": "https://go-acme.github.io/lego/dns/huaweicloud/",
+  "hint": null,
+  "wait": "HUAWEICLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HUAWEICLOUD_ACCESS_KEY_ID",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "HUAWEICLOUD_REGION",
+    "about": "Region",
+    "kind": "text"
+   },
+   {
+    "name": "HUAWEICLOUD_SECRET_ACCESS_KEY",
+    "about": "Access Key secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "hurricane": {
+  "name": "Hurricane Electric DNS",
+  "url": "https://go-acme.github.io/lego/dns/hurricane/",
+  "hint": null,
+  "wait": "HURRICANE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "HURRICANE_TOKENS",
+    "about": "TXT record names and tokens",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ibmcloud": {
+  "name": "IBM Cloud (SoftLayer)",
+  "url": "https://go-acme.github.io/lego/dns/ibmcloud/",
+  "hint": null,
+  "wait": "SOFTLAYER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SOFTLAYER_API_KEY",
+    "about": "Classic Infrastructure API key",
+    "kind": "secret"
+   },
+   {
+    "name": "SOFTLAYER_USERNAME",
+    "about": "Username (IBM Cloud is {accountID}_{emailAddress})",
+    "kind": "text"
+   }
+  ]
+ },
+ "iijdpf": {
+  "name": "IIJ DNS Platform Service",
+  "url": "https://go-acme.github.io/lego/dns/iijdpf/",
+  "hint": null,
+  "wait": "IIJ_DPF_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "IIJ_DPF_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "IIJ_DPF_DPM_SERVICE_CODE",
+    "about": "IIJ Managed DNS Service's service code",
+    "kind": "text"
+   },
+   {
+    "name": "IIJ_DPF_API_ENDPOINT",
+    "about": "API endpoint URL, defaults to https://api.dns-platform.jp/dpf/v1",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "infoblox": {
+  "name": "Infoblox",
+  "url": "https://go-acme.github.io/lego/dns/infoblox/",
+  "hint": null,
+  "wait": "INFOBLOX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "INFOBLOX_HOST",
+    "about": "Host URI",
+    "kind": "text"
+   },
+   {
+    "name": "INFOBLOX_PASSWORD",
+    "about": "Account Password",
+    "kind": "secret"
+   },
+   {
+    "name": "INFOBLOX_USERNAME",
+    "about": "Account Username",
+    "kind": "text"
+   },
+   {
+    "name": "INFOBLOX_CA_CERTIFICATE",
+    "about": "The path to the CA certificate (PEM encoded)",
+    "kind": "file",
+    "extra": true
+   },
+   {
+    "name": "INFOBLOX_DNS_VIEW",
+    "about": "The view for the TXT records (Default: External)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "INFOBLOX_PORT",
+    "about": "The port for the infoblox grid manager  (Default: 443)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "INFOBLOX_SSL_VERIFY",
+    "about": "Whether or not to verify the TLS certificate  (Default: true)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "INFOBLOX_WAPI_VERSION",
+    "about": "The version of WAPI being used  (Default: 2.11)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "infomaniak": {
+  "name": "Infomaniak",
+  "url": "https://go-acme.github.io/lego/dns/infomaniak/",
+  "hint": null,
+  "wait": "INFOMANIAK_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "INFOMANIAK_ACCESS_TOKEN",
+    "about": "Access token",
+    "kind": "secret"
+   },
+   {
+    "name": "INFOMANIAK_ENDPOINT",
+    "about": "API endpoint (default: https://api.infomaniak.com)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "internetbs": {
+  "name": "Internet.bs",
+  "url": "https://go-acme.github.io/lego/dns/internetbs/",
+  "hint": null,
+  "wait": "INTERNET_BS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "INTERNET_BS_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "INTERNET_BS_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "inwx": {
+  "name": "INWX",
+  "url": "https://go-acme.github.io/lego/dns/inwx/",
+  "hint": null,
+  "wait": "INWX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "INWX_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "INWX_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   },
+   {
+    "name": "INWX_SANDBOX",
+    "about": "Activate the sandbox (boolean)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "INWX_SHARED_SECRET",
+    "about": "Shared secret related to 2FA",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "ionos": {
+  "name": "Ionos",
+  "url": "https://go-acme.github.io/lego/dns/ionos/",
+  "hint": null,
+  "wait": "IONOS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "IONOS_API_KEY",
+    "about": "API key '<prefix>.<secret>' https://developer.hosting.ionos.com/docs/getstarted",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ionoscloud": {
+  "name": "Ionos Cloud",
+  "url": "https://go-acme.github.io/lego/dns/ionoscloud/",
+  "hint": null,
+  "wait": "IONOSCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "IONOSCLOUD_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ipv64": {
+  "name": "IPv64",
+  "url": "https://go-acme.github.io/lego/dns/ipv64/",
+  "hint": null,
+  "wait": "IPV64_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "IPV64_API_KEY",
+    "about": "Account API Key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ispconfig": {
+  "name": "ISPConfig 3",
+  "url": "https://go-acme.github.io/lego/dns/ispconfig/",
+  "hint": null,
+  "wait": "ISPCONFIG_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ISPCONFIG_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "ISPCONFIG_SERVER_URL",
+    "about": "Server URL",
+    "kind": "text"
+   },
+   {
+    "name": "ISPCONFIG_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   },
+   {
+    "name": "ISPCONFIG_INSECURE_SKIP_VERIFY",
+    "about": "Whether to verify the API certificate",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "ispconfigddns": {
+  "name": "ISPConfig 3 - Dynamic DNS (DDNS) Module",
+  "url": "https://go-acme.github.io/lego/dns/ispconfigddns/",
+  "hint": null,
+  "wait": "ISPCONFIG_DDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ISPCONFIG_DDNS_SERVER_URL",
+    "about": "API server URL (ex: https://panel.example.com:8080)",
+    "kind": "text"
+   },
+   {
+    "name": "ISPCONFIG_DDNS_TOKEN",
+    "about": "DDNS API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "jdcloud": {
+  "name": "JD Cloud",
+  "url": "https://go-acme.github.io/lego/dns/jdcloud/",
+  "hint": null,
+  "wait": "JDCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "JDCLOUD_ACCESS_KEY_ID",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "JDCLOUD_ACCESS_KEY_SECRET",
+    "about": "Access key secret",
+    "kind": "secret"
+   },
+   {
+    "name": "JDCLOUD_REGION_ID",
+    "about": "Region ID (Default: cn-north-1)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "joker": {
+  "name": "Joker",
+  "url": "https://go-acme.github.io/lego/dns/joker/",
+  "hint": null,
+  "wait": "JOKER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "JOKER_API_KEY",
+    "about": "API key (only with DMAPI mode)",
+    "kind": "secret"
+   },
+   {
+    "name": "JOKER_API_MODE",
+    "about": "'DMAPI' or 'SVC'. DMAPI is for resellers accounts. (Default: DMAPI)",
+    "kind": "text"
+   },
+   {
+    "name": "JOKER_PASSWORD",
+    "about": "Joker.com password",
+    "kind": "secret"
+   },
+   {
+    "name": "JOKER_USERNAME",
+    "about": "Joker.com username",
+    "kind": "text"
+   }
+  ]
+ },
+ "katapult": {
+  "name": "Katapult",
+  "url": "https://go-acme.github.io/lego/dns/katapult/",
+  "hint": null,
+  "wait": "KATAPULT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "KATAPULT_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "keyhelp": {
+  "name": "KeyHelp",
+  "url": "https://go-acme.github.io/lego/dns/keyhelp/",
+  "hint": null,
+  "wait": "KEYHELP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "KEYHELP_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "KEYHELP_BASE_URL",
+    "about": "Server URL",
+    "kind": "secret"
+   }
+  ]
+ },
+ "leaseweb": {
+  "name": "Leaseweb",
+  "url": "https://go-acme.github.io/lego/dns/leaseweb/",
+  "hint": null,
+  "wait": "LEASEWEB_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LEASEWEB_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "liara": {
+  "name": "Liara",
+  "url": "https://go-acme.github.io/lego/dns/liara/",
+  "hint": null,
+  "wait": "LIARA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LIARA_API_KEY",
+    "about": "The API key",
+    "kind": "secret"
+   },
+   {
+    "name": "LIARA_TEAM_ID",
+    "about": "The team ID to access services in a team",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "limacity": {
+  "name": "Lima-City",
+  "url": "https://go-acme.github.io/lego/dns/limacity/",
+  "hint": null,
+  "wait": "LIMACITY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LIMACITY_API_KEY",
+    "about": "The API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "linode": {
+  "name": "Linode v4",
+  "url": "https://go-acme.github.io/lego/dns/linode/",
+  "hint": null,
+  "wait": "LINODE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LINODE_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "liquidweb": {
+  "name": "Liquid Web",
+  "url": "https://go-acme.github.io/lego/dns/liquidweb/",
+  "hint": null,
+  "wait": "LWAPI_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LWAPI_PASSWORD",
+    "about": "Liquid Web API Password",
+    "kind": "secret"
+   },
+   {
+    "name": "LWAPI_USERNAME",
+    "about": "Liquid Web API Username",
+    "kind": "text"
+   },
+   {
+    "name": "LWAPI_URL",
+    "about": "Liquid Web API endpoint",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "LWAPI_ZONE",
+    "about": "DNS Zone",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "loopia": {
+  "name": "Loopia",
+  "url": "https://go-acme.github.io/lego/dns/loopia/",
+  "hint": null,
+  "wait": "LOOPIA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LOOPIA_API_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "LOOPIA_API_USER",
+    "about": "API username",
+    "kind": "text"
+   },
+   {
+    "name": "LOOPIA_API_URL",
+    "about": "API endpoint. Ex: https://api.loopia.se/RPCSERV or https://api.loopia.rs/RPCSERV",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "luadns": {
+  "name": "LuaDNS",
+  "url": "https://go-acme.github.io/lego/dns/luadns/",
+  "hint": null,
+  "wait": "LUADNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "LUADNS_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "LUADNS_API_USERNAME",
+    "about": "Username (your email)",
+    "kind": "text"
+   }
+  ]
+ },
+ "mailinabox": {
+  "name": "Mail-in-a-Box",
+  "url": "https://go-acme.github.io/lego/dns/mailinabox/",
+  "hint": null,
+  "wait": "MAILINABOX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MAILINABOX_BASE_URL",
+    "about": "Base API URL (ex: https://box.example.com)",
+    "kind": "text"
+   },
+   {
+    "name": "MAILINABOX_EMAIL",
+    "about": "User email",
+    "kind": "text"
+   },
+   {
+    "name": "MAILINABOX_PASSWORD",
+    "about": "User password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "manageengine": {
+  "name": "ManageEngine CloudDNS",
+  "url": "https://go-acme.github.io/lego/dns/manageengine/",
+  "hint": null,
+  "wait": "MANAGEENGINE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MANAGEENGINE_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "MANAGEENGINE_CLIENT_SECRET",
+    "about": "Client Secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "metaname": {
+  "name": "Metaname",
+  "url": "https://go-acme.github.io/lego/dns/metaname/",
+  "hint": null,
+  "wait": "METANAME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "METANAME_ACCOUNT_REFERENCE",
+    "about": "The four-digit reference of a Metaname account",
+    "kind": "text"
+   },
+   {
+    "name": "METANAME_API_KEY",
+    "about": "API Key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "metaregistrar": {
+  "name": "Metaregistrar",
+  "url": "https://go-acme.github.io/lego/dns/metaregistrar/",
+  "hint": null,
+  "wait": "METAREGISTRAR_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "METAREGISTRAR_API_TOKEN",
+    "about": "The API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "mijnhost": {
+  "name": "mijn.host",
+  "url": "https://go-acme.github.io/lego/dns/mijnhost/",
+  "hint": null,
+  "wait": "MIJNHOST_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MIJNHOST_API_KEY",
+    "about": "The API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "mittwald": {
+  "name": "Mittwald",
+  "url": "https://go-acme.github.io/lego/dns/mittwald/",
+  "hint": null,
+  "wait": "MITTWALD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MITTWALD_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "muumuu": {
+  "name": "Muumuu Domain/ムームードメイン",
+  "url": "https://go-acme.github.io/lego/dns/muumuu/",
+  "hint": null,
+  "wait": "MUUMUU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MUUMUU_TOKEN",
+    "about": "Token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "myaddr": {
+  "name": "myaddr.{tools,dev,io}",
+  "url": "https://go-acme.github.io/lego/dns/myaddr/",
+  "hint": null,
+  "wait": "MYADDR_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MYADDR_PRIVATE_KEYS_MAPPING",
+    "about": "Mapping between subdomains and private keys. The format is: '<subdomain1>:<private_key1>,<subdomain2>:<private_key2>,<subdomain3>:<private_key3>'",
+    "kind": "secret"
+   }
+  ]
+ },
+ "mydnsjp": {
+  "name": "MyDNS.jp",
+  "url": "https://go-acme.github.io/lego/dns/mydnsjp/",
+  "hint": null,
+  "wait": "MYDNSJP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MYDNSJP_MASTER_ID",
+    "about": "Master ID",
+    "kind": "text"
+   },
+   {
+    "name": "MYDNSJP_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "myra": {
+  "name": "Myra",
+  "url": "https://go-acme.github.io/lego/dns/myra/",
+  "hint": null,
+  "wait": "MYRA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MYRA_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "MYRA_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "mythicbeasts": {
+  "name": "MythicBeasts",
+  "url": "https://go-acme.github.io/lego/dns/mythicbeasts/",
+  "hint": null,
+  "wait": "MYTHICBEASTS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "MYTHICBEASTS_CLIENT_ID",
+    "about": "Client ID/Username",
+    "kind": "text"
+   },
+   {
+    "name": "MYTHICBEASTS_CLIENT_SECRET",
+    "about": "Client secret/Password",
+    "kind": "secret"
+   },
+   {
+    "name": "MYTHICBEASTS_API_ENDPOINT",
+    "about": "The endpoint for the API (must implement v2)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "MYTHICBEASTS_AUTH_API_ENDPOINT",
+    "about": "The endpoint for Mythic Beasts' Authentication",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "namedotcom": {
+  "name": "Name.com",
+  "url": "https://go-acme.github.io/lego/dns/namedotcom/",
+  "hint": null,
+  "wait": "NAMECOM_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NAMECOM_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "NAMECOM_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "namecheap": {
+  "name": "Namecheap",
+  "url": "https://go-acme.github.io/lego/dns/namecheap/",
+  "hint": null,
+  "wait": "NAMECHEAP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NAMECHEAP_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "NAMECHEAP_API_USER",
+    "about": "API user",
+    "kind": "text"
+   },
+   {
+    "name": "NAMECHEAP_SANDBOX",
+    "about": "Activate the sandbox (boolean)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "nameocean": {
+  "name": "NameOcean",
+  "url": "https://go-acme.github.io/lego/dns/nameocean/",
+  "hint": null,
+  "wait": "NAMEOCEAN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NAMEOCEAN_API_KEY",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "namesilo": {
+  "name": "Namesilo",
+  "url": "https://go-acme.github.io/lego/dns/namesilo/",
+  "hint": null,
+  "wait": "NAMESILO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NAMESILO_API_KEY",
+    "about": "Client ID",
+    "kind": "secret"
+   }
+  ]
+ },
+ "nanelo": {
+  "name": "Nanelo",
+  "url": "https://go-acme.github.io/lego/dns/nanelo/",
+  "hint": null,
+  "wait": "NANELO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NANELO_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "nearlyfreespeech": {
+  "name": "NearlyFreeSpeech.NET",
+  "url": "https://go-acme.github.io/lego/dns/nearlyfreespeech/",
+  "hint": null,
+  "wait": "NEARLYFREESPEECH_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NEARLYFREESPEECH_API_KEY",
+    "about": "API Key for API requests",
+    "kind": "secret"
+   },
+   {
+    "name": "NEARLYFREESPEECH_LOGIN",
+    "about": "Username for API requests",
+    "kind": "text"
+   }
+  ]
+ },
+ "nederhost": {
+  "name": "NederHost",
+  "url": "https://go-acme.github.io/lego/dns/nederhost/",
+  "hint": null,
+  "wait": "NEDERHOST_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NEDERHOST_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "neodigit": {
+  "name": "Neodigit",
+  "url": "https://go-acme.github.io/lego/dns/neodigit/",
+  "hint": null,
+  "wait": "NEODIGIT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NEODIGIT_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "netcup": {
+  "name": "Netcup (Legacy API)",
+  "url": "https://go-acme.github.io/lego/dns/netcup/",
+  "hint": null,
+  "wait": "NETCUP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NETCUP_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "NETCUP_API_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "NETCUP_CUSTOMER_NUMBER",
+    "about": "Customer number",
+    "kind": "text"
+   }
+  ]
+ },
+ "netcupv1": {
+  "name": "Netcup v1",
+  "url": "https://go-acme.github.io/lego/dns/netcupv1/",
+  "hint": null,
+  "wait": "NETCUPV1_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NETCUPV1_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "netlify": {
+  "name": "Netlify",
+  "url": "https://go-acme.github.io/lego/dns/netlify/",
+  "hint": null,
+  "wait": "NETLIFY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NETLIFY_TOKEN",
+    "about": "Token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "netnod": {
+  "name": "Netnod",
+  "url": "https://go-acme.github.io/lego/dns/netnod/",
+  "hint": null,
+  "wait": "NETNOD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NETNOD_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "nexdns": {
+  "name": "NexDNS",
+  "url": "https://go-acme.github.io/lego/dns/nexdns/",
+  "hint": null,
+  "wait": "NEXDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NEXDNS_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ngenix": {
+  "name": "Ngenix",
+  "url": "https://go-acme.github.io/lego/dns/ngenix/",
+  "hint": null,
+  "wait": "NGENIX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NGENIX_CUSTOMER_ID",
+    "about": "Customer ID",
+    "kind": "text"
+   },
+   {
+    "name": "NGENIX_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "NGENIX_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "nicmanager": {
+  "name": "Nicmanager",
+  "url": "https://go-acme.github.io/lego/dns/nicmanager/",
+  "hint": null,
+  "wait": "NICMANAGER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NICMANAGER_API_EMAIL",
+    "about": "Email-based login",
+    "kind": "text"
+   },
+   {
+    "name": "NICMANAGER_API_LOGIN",
+    "about": "Login, used for Username-based login",
+    "kind": "text"
+   },
+   {
+    "name": "NICMANAGER_API_PASSWORD",
+    "about": "Password, always required",
+    "kind": "secret"
+   },
+   {
+    "name": "NICMANAGER_API_USERNAME",
+    "about": "Username, used for Username-based login",
+    "kind": "text"
+   },
+   {
+    "name": "NICMANAGER_API_MODE",
+    "about": "Mode: 'anycast' or 'zones' (for FreeDNS) (default: 'anycast')",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "NICMANAGER_API_OTP",
+    "about": "TOTP Secret (optional)",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "nifcloud": {
+  "name": "NIFCloud",
+  "url": "https://go-acme.github.io/lego/dns/nifcloud/",
+  "hint": null,
+  "wait": "NIFCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NIFCLOUD_ACCESS_KEY_ID",
+    "about": "Access key",
+    "kind": "secret"
+   },
+   {
+    "name": "NIFCLOUD_SECRET_ACCESS_KEY",
+    "about": "Secret access key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "njalla": {
+  "name": "Njalla",
+  "url": "https://go-acme.github.io/lego/dns/njalla/",
+  "hint": null,
+  "wait": "NJALLA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NJALLA_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "noderings": {
+  "name": "NodeRings",
+  "url": "https://go-acme.github.io/lego/dns/noderings/",
+  "hint": null,
+  "wait": "NODERINGS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NODERINGS_TOKEN",
+    "about": "Token",
+    "kind": "secret"
+   },
+   {
+    "name": "NODERINGS_ORGANIZATION_ID",
+    "about": "Organization ID",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "nodion": {
+  "name": "Nodion",
+  "url": "https://go-acme.github.io/lego/dns/nodion/",
+  "hint": null,
+  "wait": "NODION_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NODION_API_TOKEN",
+    "about": "The API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "nordname": {
+  "name": "NordName",
+  "url": "https://go-acme.github.io/lego/dns/nordname/",
+  "hint": null,
+  "wait": "NORDNAME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NORDNAME_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "NORDNAME_CUSTOMER_UUID",
+    "about": "UUID of the customer to access.",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "norisnetwork": {
+  "name": "Noris Network",
+  "url": "https://go-acme.github.io/lego/dns/norisnetwork/",
+  "hint": null,
+  "wait": "NORISNETWORK_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NORISNETWORK_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "ns1": {
+  "name": "NS1",
+  "url": "https://go-acme.github.io/lego/dns/ns1/",
+  "hint": null,
+  "wait": "NS1_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NS1_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "octenium": {
+  "name": "Octenium",
+  "url": "https://go-acme.github.io/lego/dns/octenium/",
+  "hint": null,
+  "wait": "OCTENIUM_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OCTENIUM_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "omglol": {
+  "name": "omg.lol",
+  "url": "https://go-acme.github.io/lego/dns/omglol/",
+  "hint": null,
+  "wait": "OMGLOL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OMGLOL_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "onlinenet": {
+  "name": "Online.net",
+  "url": "https://go-acme.github.io/lego/dns/onlinenet/",
+  "hint": null,
+  "wait": "ONLINENET_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ONLINENET_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "otc": {
+  "name": "Open Telekom Cloud",
+  "url": "https://go-acme.github.io/lego/dns/otc/",
+  "hint": null,
+  "wait": "OTC_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OTC_DOMAIN_NAME",
+    "about": "Domain name",
+    "kind": "text"
+   },
+   {
+    "name": "OTC_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "OTC_PROJECT_NAME",
+    "about": "Project name",
+    "kind": "text"
+   },
+   {
+    "name": "OTC_USER_NAME",
+    "about": "User name",
+    "kind": "text"
+   },
+   {
+    "name": "OTC_IDENTITY_ENDPOINT",
+    "about": "Identity endpoint URL (default: https://iam.eu-de.otc.t-systems.com:443/v3/auth/tokens)",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "OTC_PRIVATE_ZONE",
+    "about": "Set to true to use private zones only (default: use public zones only)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "openprovider": {
+  "name": "Openprovider",
+  "url": "https://go-acme.github.io/lego/dns/openprovider/",
+  "hint": null,
+  "wait": "OPENPROVIDER_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OPENPROVIDER_PASSWORD",
+    "about": "The user's password",
+    "kind": "secret"
+   },
+   {
+    "name": "OPENPROVIDER_USERNAME",
+    "about": "The user's name",
+    "kind": "text"
+   }
+  ]
+ },
+ "opusdns": {
+  "name": "OpusDNS",
+  "url": "https://go-acme.github.io/lego/dns/opusdns/",
+  "hint": null,
+  "wait": "OPUSDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OPUSDNS_API_KEY",
+    "about": "API key (format: opk_...)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "oraclecloud": {
+  "name": "Oracle Cloud",
+  "url": "https://go-acme.github.io/lego/dns/oraclecloud/",
+  "hint": null,
+  "wait": "OCI_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OCI_COMPARTMENT_OCID",
+    "about": "Compartment OCID",
+    "kind": "text"
+   },
+   {
+    "name": "OCI_FINGERPRINT",
+    "about": "Public key fingerprint (ignored if 'OCI_AUTH_TYPE' is not empty)",
+    "kind": "text"
+   },
+   {
+    "name": "OCI_PRIVATE_KEY_PASSWORD",
+    "about": "Private key password (ignored if 'OCI_AUTH_TYPE' is not empty)",
+    "kind": "secret"
+   },
+   {
+    "name": "OCI_PRIVATE_KEY_PATH",
+    "about": "Private key file (ignored if 'OCI_AUTH_TYPE' is not empty)",
+    "kind": "file"
+   },
+   {
+    "name": "OCI_REGION",
+    "about": "Region (it can be empty if 'OCI_AUTH_TYPE' is not empty).",
+    "kind": "text"
+   },
+   {
+    "name": "OCI_TENANCY_OCID",
+    "about": "Tenancy OCID (ignored if 'OCI_AUTH_TYPE' is not empty)",
+    "kind": "text"
+   },
+   {
+    "name": "OCI_USER_OCID",
+    "about": "User OCID (ignored if 'OCI_AUTH_TYPE' is not empty)",
+    "kind": "text"
+   },
+   {
+    "name": "OCI_AUTH_TYPE",
+    "about": "Authorization type. Possible values: 'instance_principal', 'user_principal', ''. (Default: '')",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "OCI_PROFILE",
+    "about": "Profile name. (only for 'OCI_AUTH_TYPE=user_principal')",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "ovh": {
+  "name": "OVH",
+  "url": "https://go-acme.github.io/lego/dns/ovh/",
+  "hint": null,
+  "wait": "OVH_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "OVH_ACCESS_TOKEN",
+    "about": "Access token",
+    "kind": "secret"
+   },
+   {
+    "name": "OVH_APPLICATION_KEY",
+    "about": "Application key (Application Key authentication)",
+    "kind": "secret"
+   },
+   {
+    "name": "OVH_APPLICATION_SECRET",
+    "about": "Application secret (Application Key authentication)",
+    "kind": "secret"
+   },
+   {
+    "name": "OVH_CLIENT_ID",
+    "about": "Client ID (OAuth2)",
+    "kind": "text"
+   },
+   {
+    "name": "OVH_CLIENT_SECRET",
+    "about": "Client secret (OAuth2)",
+    "kind": "secret"
+   },
+   {
+    "name": "OVH_CONSUMER_KEY",
+    "about": "Consumer key (Application Key authentication)",
+    "kind": "secret"
+   },
+   {
+    "name": "OVH_ENDPOINT",
+    "about": "Endpoint URL (ovh-eu or ovh-ca)",
+    "kind": "text"
+   }
+  ]
+ },
+ "plesk": {
+  "name": "plesk.com",
+  "url": "https://go-acme.github.io/lego/dns/plesk/",
+  "hint": null,
+  "wait": "PLESK_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "PLESK_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "PLESK_SERVER_BASE_URL",
+    "about": "Base URL of the server (ex: https://plesk.myserver.com:8443)",
+    "kind": "text"
+   },
+   {
+    "name": "PLESK_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   }
+  ]
+ },
+ "pointdns": {
+  "name": "PointDNS/PointHQ",
+  "url": "https://go-acme.github.io/lego/dns/pointdns/",
+  "hint": null,
+  "wait": "POINTDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "POINTDNS_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "POINTDNS_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "porkbun": {
+  "name": "Porkbun",
+  "url": "https://go-acme.github.io/lego/dns/porkbun/",
+  "hint": null,
+  "wait": "PORKBUN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "PORKBUN_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "PORKBUN_SECRET_API_KEY",
+    "about": "Secret API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "poweradmin": {
+  "name": "Poweradmin",
+  "url": "https://go-acme.github.io/lego/dns/poweradmin/",
+  "hint": null,
+  "wait": "POWERADMIN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "POWERADMIN_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "POWERADMIN_BASE_URL",
+    "about": "Base URL",
+    "kind": "text"
+   }
+  ]
+ },
+ "pdns": {
+  "name": "PowerDNS",
+  "url": "https://go-acme.github.io/lego/dns/pdns/",
+  "hint": null,
+  "wait": "PDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "PDNS_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "PDNS_API_URL",
+    "about": "API URL",
+    "kind": "text"
+   },
+   {
+    "name": "PDNS_API_VERSION",
+    "about": "Skip API version autodetection and use the provided version number.",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "PDNS_SERVER_NAME",
+    "about": "Name of the server in the URL, 'localhost' by default",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "primedns": {
+  "name": "PrimeDNS",
+  "url": "https://go-acme.github.io/lego/dns/primedns/",
+  "hint": null,
+  "wait": "PRIMEDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "PRIMEDNS_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "rackspace": {
+  "name": "Rackspace",
+  "url": "https://go-acme.github.io/lego/dns/rackspace/",
+  "hint": null,
+  "wait": "RACKSPACE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "RACKSPACE_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "RACKSPACE_USER",
+    "about": "API user",
+    "kind": "text"
+   }
+  ]
+ },
+ "rage4": {
+  "name": "Rage4",
+  "url": "https://go-acme.github.io/lego/dns/rage4/",
+  "hint": null,
+  "wait": "RAGE4_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "RAGE4_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "RAGE4_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "rainyun": {
+  "name": "Rain Yun/雨云",
+  "url": "https://go-acme.github.io/lego/dns/rainyun/",
+  "hint": null,
+  "wait": "RAINYUN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "RAINYUN_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "rcodezero": {
+  "name": "RcodeZero",
+  "url": "https://go-acme.github.io/lego/dns/rcodezero/",
+  "hint": null,
+  "wait": "RCODEZERO_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "RCODEZERO_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "regru": {
+  "name": "reg.ru",
+  "url": "https://go-acme.github.io/lego/dns/regru/",
+  "hint": null,
+  "wait": "REGRU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "REGRU_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "REGRU_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   },
+   {
+    "name": "REGRU_TLS_CERT",
+    "about": "Authentication certificate",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "REGRU_TLS_KEY",
+    "about": "Authentication private key",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "regfish": {
+  "name": "Regfish",
+  "url": "https://go-acme.github.io/lego/dns/regfish/",
+  "hint": null,
+  "wait": "REGFISH_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "REGFISH_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "regnames": {
+  "name": "Regnames",
+  "url": "https://go-acme.github.io/lego/dns/regnames/",
+  "hint": null,
+  "wait": "REGNAMES_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "REGNAMES_LOGIN",
+    "about": "Login",
+    "kind": "text"
+   },
+   {
+    "name": "REGNAMES_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "regtons": {
+  "name": "Regtons",
+  "url": "https://go-acme.github.io/lego/dns/regtons/",
+  "hint": null,
+  "wait": "REGTONS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "REGTONS_LOGIN",
+    "about": "Login (mutuality exclusive with token)",
+    "kind": "text"
+   },
+   {
+    "name": "REGTONS_PASSWORD",
+    "about": "Password (mutuality exclusive with token)",
+    "kind": "secret"
+   },
+   {
+    "name": "REGTONS_TOKEN",
+    "about": "Token (recommended)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "rimuhosting": {
+  "name": "RimuHosting",
+  "url": "https://go-acme.github.io/lego/dns/rimuhosting/",
+  "hint": null,
+  "wait": "RIMUHOSTING_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "RIMUHOSTING_API_KEY",
+    "about": "User API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "nicru": {
+  "name": "RU Center",
+  "url": "https://go-acme.github.io/lego/dns/nicru/",
+  "hint": null,
+  "wait": "NICRU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "NICRU_PASSWORD",
+    "about": "Password for an account in RU CENTER",
+    "kind": "secret"
+   },
+   {
+    "name": "NICRU_SECRET",
+    "about": "Secret for application in DNS-hosting RU CENTER",
+    "kind": "secret"
+   },
+   {
+    "name": "NICRU_SERVICE_ID",
+    "about": "Service ID for application in DNS-hosting RU CENTER",
+    "kind": "text"
+   },
+   {
+    "name": "NICRU_USER",
+    "about": "Agreement for an account in RU CENTER",
+    "kind": "text"
+   }
+  ]
+ },
+ "sakuracloud": {
+  "name": "Sakura Cloud",
+  "url": "https://go-acme.github.io/lego/dns/sakuracloud/",
+  "hint": null,
+  "wait": "SAKURACLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SAKURACLOUD_ACCESS_TOKEN",
+    "about": "Access token",
+    "kind": "secret"
+   },
+   {
+    "name": "SAKURACLOUD_ACCESS_TOKEN_SECRET",
+    "about": "Access token secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "scaleway": {
+  "name": "Scaleway",
+  "url": "https://go-acme.github.io/lego/dns/scaleway/",
+  "hint": null,
+  "wait": "SCW_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SCW_PROJECT_ID",
+    "about": "Project to use (optional)",
+    "kind": "text"
+   },
+   {
+    "name": "SCW_SECRET_KEY",
+    "about": "Secret key",
+    "kind": "secret"
+   },
+   {
+    "name": "SCW_ACCESS_KEY",
+    "about": "Access key",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "scannet": {
+  "name": "ScanNet",
+  "url": "https://go-acme.github.io/lego/dns/scannet/",
+  "hint": null,
+  "wait": "SCANNET_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SCANNET_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "SCANNET_CLIENT_SECRET",
+    "about": "Client secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "selectel": {
+  "name": "Selectel (DEPRECATED)",
+  "url": "https://go-acme.github.io/lego/dns/selectel/",
+  "hint": null,
+  "wait": "SELECTEL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SELECTEL_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "selectelv2": {
+  "name": "Selectel v2",
+  "url": "https://go-acme.github.io/lego/dns/selectelv2/",
+  "hint": null,
+  "wait": "SELECTELV2_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SELECTELV2_ACCOUNT_ID",
+    "about": "Selectel account ID (INT)",
+    "kind": "text"
+   },
+   {
+    "name": "SELECTELV2_PASSWORD",
+    "about": "Openstack username's password",
+    "kind": "secret"
+   },
+   {
+    "name": "SELECTELV2_PROJECT_ID",
+    "about": "Cloud project ID (UUID)",
+    "kind": "text"
+   },
+   {
+    "name": "SELECTELV2_USERNAME",
+    "about": "Openstack username",
+    "kind": "text"
+   },
+   {
+    "name": "SELECTELV2_AUTH_REGION",
+    "about": "Location for auth endpoint like ResellAPI or Keystone (default: 'ru-1')",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "SELECTELV2_AUTH_URL",
+    "about": "Identity endpoint (default: 'https://cloud.api.selcloud.ru/identity/v3/')",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "SELECTELV2_BASE_URL",
+    "about": "API endpoint URL",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "SELECTELV2_USER_DOMAIN_NAME",
+    "about": "To specify the domain name (account ID) where the user is located. (default: SELECTELV2_ACCOUNT_ID)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "selfhostde": {
+  "name": "SelfHost.(de|eu) (DEPRECATED)",
+  "url": "https://go-acme.github.io/lego/dns/selfhostde/",
+  "hint": null,
+  "wait": "SELFHOSTDE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SELFHOSTDE_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "SELFHOSTDE_RECORDS_MAPPING",
+    "about": "Record IDs mapping with domains (ex: example.com:123:456,example.org:789,foo.example.com:147)",
+    "kind": "secret"
+   },
+   {
+    "name": "SELFHOSTDE_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "selfhostdev2": {
+  "name": "SelfHost.(de|eu) v2",
+  "url": "https://go-acme.github.io/lego/dns/selfhostdev2/",
+  "hint": null,
+  "wait": "SELFHOSTDEV2_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SELFHOSTDEV2_API_KEYS",
+    "about": "API keys mapping with domains (ex: example.com:xx.yy,example.org:ww.zz).",
+    "kind": "secret"
+   },
+   {
+    "name": "SELFHOSTDEV2_RECORDS_MAPPING",
+    "about": "Record IDs mapping with domains (ex: example.com:123:456,example.org:789,foo.example.com:147).",
+    "kind": "secret"
+   }
+  ]
+ },
+ "servercow": {
+  "name": "Servercow",
+  "url": "https://go-acme.github.io/lego/dns/servercow/",
+  "hint": null,
+  "wait": "SERVERCOW_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SERVERCOW_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "SERVERCOW_USERNAME",
+    "about": "API username",
+    "kind": "text"
+   }
+  ]
+ },
+ "shellrent": {
+  "name": "Shellrent (DEPRECATED)",
+  "url": "https://go-acme.github.io/lego/dns/shellrent/",
+  "hint": null,
+  "wait": "SHELLRENT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SHELLRENT_TOKEN",
+    "about": "Token",
+    "kind": "secret"
+   },
+   {
+    "name": "SHELLRENT_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "shellrentv3": {
+  "name": "Shellrent v3",
+  "url": "https://go-acme.github.io/lego/dns/shellrentv3/",
+  "hint": null,
+  "wait": "SHELLRENTV3_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SHELLRENTV3_CLIENT_ID",
+    "about": "OAuth2 client ID",
+    "kind": "text"
+   },
+   {
+    "name": "SHELLRENTV3_CLIENT_SECRET",
+    "about": "OAuth2 client secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "simply": {
+  "name": "Simply.com",
+  "url": "https://go-acme.github.io/lego/dns/simply/",
+  "hint": null,
+  "wait": "SIMPLY_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SIMPLY_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "siteeu": {
+  "name": "Site.eu",
+  "url": "https://go-acme.github.io/lego/dns/siteeu/",
+  "hint": null,
+  "wait": "SITEEU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SITEEU_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "sonic": {
+  "name": "Sonic",
+  "url": "https://go-acme.github.io/lego/dns/sonic/",
+  "hint": null,
+  "wait": "SONIC_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SONIC_API_KEY",
+    "about": "API Key",
+    "kind": "secret"
+   },
+   {
+    "name": "SONIC_USER_ID",
+    "about": "User ID",
+    "kind": "text"
+   }
+  ]
+ },
+ "spaceship": {
+  "name": "Spaceship",
+  "url": "https://go-acme.github.io/lego/dns/spaceship/",
+  "hint": null,
+  "wait": "SPACESHIP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SPACESHIP_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "SPACESHIP_API_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "stationcz": {
+  "name": "Station",
+  "url": "https://go-acme.github.io/lego/dns/stationcz/",
+  "hint": null,
+  "wait": "STATIONCZ_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "STATIONCZ_LOGIN",
+    "about": "Login",
+    "kind": "text"
+   },
+   {
+    "name": "STATIONCZ_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "subreg": {
+  "name": "Subreg",
+  "url": "https://go-acme.github.io/lego/dns/subreg/",
+  "hint": null,
+  "wait": "SUBREG_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SUBREG_LOGIN",
+    "about": "Login (mutuality exclusive with token)",
+    "kind": "text"
+   },
+   {
+    "name": "SUBREG_PASSWORD",
+    "about": "Password (mutuality exclusive with token)",
+    "kind": "secret"
+   },
+   {
+    "name": "SUBREG_TOKEN",
+    "about": "Token (recommended)",
+    "kind": "secret"
+   }
+  ]
+ },
+ "syse": {
+  "name": "Syse",
+  "url": "https://go-acme.github.io/lego/dns/syse/",
+  "hint": null,
+  "wait": "SYSE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SYSE_CREDENTIALS",
+    "about": "Comma-separated list of 'zone:password' credential pairs",
+    "kind": "secret"
+   }
+  ]
+ },
+ "technitium": {
+  "name": "Technitium",
+  "url": "https://go-acme.github.io/lego/dns/technitium/",
+  "hint": null,
+  "wait": "TECHNITIUM_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TECHNITIUM_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "TECHNITIUM_SERVER_BASE_URL",
+    "about": "Server base URL",
+    "kind": "text"
+   }
+  ]
+ },
+ "tele3": {
+  "name": "Tele3",
+  "url": "https://go-acme.github.io/lego/dns/tele3/",
+  "hint": null,
+  "wait": "TELE3_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TELE3_KEY",
+    "about": "Key",
+    "kind": "secret"
+   },
+   {
+    "name": "TELE3_SECRET",
+    "about": "Secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "tencentcloud": {
+  "name": "Tencent Cloud DNS",
+  "url": "https://go-acme.github.io/lego/dns/tencentcloud/",
+  "hint": null,
+  "wait": "TENCENTCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TENCENTCLOUD_SECRET_ID",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "TENCENTCLOUD_SECRET_KEY",
+    "about": "Access Key secret",
+    "kind": "secret"
+   },
+   {
+    "name": "TENCENTCLOUD_REGION",
+    "about": "Region",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "TENCENTCLOUD_SESSION_TOKEN",
+    "about": "Access Key token",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "edgeone": {
+  "name": "Tencent EdgeOne",
+  "url": "https://go-acme.github.io/lego/dns/edgeone/",
+  "hint": null,
+  "wait": "EDGEONE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "EDGEONE_SECRET_ID",
+    "about": "Access key ID",
+    "kind": "secret"
+   },
+   {
+    "name": "EDGEONE_SECRET_KEY",
+    "about": "Access Key secret",
+    "kind": "secret"
+   },
+   {
+    "name": "EDGEONE_REGION",
+    "about": "Region",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "EDGEONE_SESSION_TOKEN",
+    "about": "Access Key token",
+    "kind": "secret",
+    "extra": true
+   },
+   {
+    "name": "EDGEONE_ZONES_MAPPING",
+    "about": "Mapping between DNS zones and site IDs. (ex: 'example.org:id1,example.com:id2')",
+    "kind": "secret",
+    "extra": true
+   }
+  ]
+ },
+ "timewebcloud": {
+  "name": "Timeweb Cloud",
+  "url": "https://go-acme.github.io/lego/dns/timewebcloud/",
+  "hint": null,
+  "wait": "TIMEWEBCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TIMEWEBCLOUD_AUTH_TOKEN",
+    "about": "Authentication token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "tldsafrica": {
+  "name": "TLDS.Africa",
+  "url": "https://go-acme.github.io/lego/dns/tldsafrica/",
+  "hint": null,
+  "wait": "TLDSAFRICA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TLDSAFRICA_LOGIN",
+    "about": "Login",
+    "kind": "text"
+   },
+   {
+    "name": "TLDSAFRICA_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   }
+  ]
+ },
+ "todaynic": {
+  "name": "TodayNIC/时代互联",
+  "url": "https://go-acme.github.io/lego/dns/todaynic/",
+  "hint": null,
+  "wait": "TODAYNIC_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TODAYNIC_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "TODAYNIC_AUTH_USER_ID",
+    "about": "Account ID",
+    "kind": "secret"
+   }
+  ]
+ },
+ "totaluptime": {
+  "name": "Total Uptime",
+  "url": "https://go-acme.github.io/lego/dns/totaluptime/",
+  "hint": null,
+  "wait": "TOTALUPTIME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TOTALUPTIME_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "TOTALUPTIME_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "transip": {
+  "name": "TransIP",
+  "url": "https://go-acme.github.io/lego/dns/transip/",
+  "hint": null,
+  "wait": "TRANSIP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "TRANSIP_ACCOUNT_NAME",
+    "about": "Account name",
+    "kind": "text"
+   },
+   {
+    "name": "TRANSIP_PRIVATE_KEY_PATH",
+    "about": "Private key path",
+    "kind": "file"
+   }
+  ]
+ },
+ "ucloud": {
+  "name": "UCloud",
+  "url": "https://go-acme.github.io/lego/dns/ucloud/",
+  "hint": null,
+  "wait": "UCLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "UCLOUD_PRIVATE_KEY",
+    "about": "Private key",
+    "kind": "secret"
+   },
+   {
+    "name": "UCLOUD_PUBLIC_KEY",
+    "about": "Public key",
+    "kind": "secret"
+   },
+   {
+    "name": "UCLOUD_PROJECT_ID",
+    "about": "Project ID",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "UCLOUD_REGION",
+    "about": "Region",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "ultradns": {
+  "name": "Ultradns",
+  "url": "https://go-acme.github.io/lego/dns/ultradns/",
+  "hint": null,
+  "wait": "ULTRADNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ULTRADNS_PASSWORD",
+    "about": "API Password",
+    "kind": "secret"
+   },
+   {
+    "name": "ULTRADNS_USERNAME",
+    "about": "API Username",
+    "kind": "text"
+   },
+   {
+    "name": "ULTRADNS_ENDPOINT",
+    "about": "API endpoint URL, defaults to https://api.ultradns.com/",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "uniteddomains": {
+  "name": "United-Domains",
+  "url": "https://go-acme.github.io/lego/dns/uniteddomains/",
+  "hint": null,
+  "wait": "UNITEDDOMAINS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "UNITEDDOMAINS_API_KEY",
+    "about": "API key '<prefix>.<secret>' https://www.united-domains.de/help/faq-article/getting-started-with-the-united-domains-dns-api/",
+    "kind": "secret"
+   }
+  ]
+ },
+ "variomedia": {
+  "name": "Variomedia",
+  "url": "https://go-acme.github.io/lego/dns/variomedia/",
+  "hint": null,
+  "wait": "VARIOMEDIA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VARIOMEDIA_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "veesp": {
+  "name": "Veesp",
+  "url": "https://go-acme.github.io/lego/dns/veesp/",
+  "hint": null,
+  "wait": "VEESP_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VEESP_PASSWORD",
+    "about": "Password",
+    "kind": "secret"
+   },
+   {
+    "name": "VEESP_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "vegadns": {
+  "name": "VegaDNS",
+  "url": "https://go-acme.github.io/lego/dns/vegadns/",
+  "hint": null,
+  "wait": "VEGADNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "SECRET_VEGADNS_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "SECRET_VEGADNS_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   },
+   {
+    "name": "VEGADNS_URL",
+    "about": "API endpoint URL",
+    "kind": "text"
+   }
+  ]
+ },
+ "vercel": {
+  "name": "Vercel",
+  "url": "https://go-acme.github.io/lego/dns/vercel/",
+  "hint": null,
+  "wait": "VERCEL_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VERCEL_API_TOKEN",
+    "about": "Authentication token",
+    "kind": "secret"
+   },
+   {
+    "name": "VERCEL_TEAM_ID",
+    "about": "Team ID (ex: team_xxxxxxxxxxxxxxxxxxxxxxxx)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "vinyldns": {
+  "name": "VinylDNS",
+  "url": "https://go-acme.github.io/lego/dns/vinyldns/",
+  "hint": null,
+  "wait": "VINYLDNS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VINYLDNS_ACCESS_KEY",
+    "about": "The VinylDNS API key",
+    "kind": "secret"
+   },
+   {
+    "name": "VINYLDNS_HOST",
+    "about": "The VinylDNS API URL",
+    "kind": "text"
+   },
+   {
+    "name": "VINYLDNS_SECRET_KEY",
+    "about": "The VinylDNS API Secret key",
+    "kind": "secret"
+   },
+   {
+    "name": "VINYLDNS_QUOTE_VALUE",
+    "about": "Adds quotes around the TXT record value (Default: false)",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "virtualname": {
+  "name": "Virtualname",
+  "url": "https://go-acme.github.io/lego/dns/virtualname/",
+  "hint": null,
+  "wait": "VIRTUALNAME_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VIRTUALNAME_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "vkcloud": {
+  "name": "VK Cloud",
+  "url": "https://go-acme.github.io/lego/dns/vkcloud/",
+  "hint": null,
+  "wait": "VK_CLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VK_CLOUD_PASSWORD",
+    "about": "Password for VK Cloud account",
+    "kind": "secret"
+   },
+   {
+    "name": "VK_CLOUD_PROJECT_ID",
+    "about": "String ID of project in VK Cloud",
+    "kind": "text"
+   },
+   {
+    "name": "VK_CLOUD_USERNAME",
+    "about": "Email of VK Cloud account",
+    "kind": "text"
+   },
+   {
+    "name": "VK_CLOUD_DNS_ENDPOINT",
+    "about": "URL of DNS API. Defaults to https://mcs.mail.ru/public-dns but can be changed for usage with private clouds",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "VK_CLOUD_DOMAIN_NAME",
+    "about": "Openstack users domain name. Defaults to 'users' but can be changed for usage with private clouds",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "VK_CLOUD_IDENTITY_ENDPOINT",
+    "about": "URL of OpenStack Auth API, Defaults to https://infra.mail.ru:35357/v3/ but can be changed for usage with private clouds",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "volcengine": {
+  "name": "Volcano Engine/火山引擎",
+  "url": "https://go-acme.github.io/lego/dns/volcengine/",
+  "hint": null,
+  "wait": "VOLC_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VOLC_ACCESSKEY",
+    "about": "Access Key ID (AK)",
+    "kind": "secret"
+   },
+   {
+    "name": "VOLC_SECRETKEY",
+    "about": "Secret Access Key (SK)",
+    "kind": "secret"
+   },
+   {
+    "name": "VOLC_HOST",
+    "about": "API host",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "VOLC_REGION",
+    "about": "Region",
+    "kind": "text",
+    "extra": true
+   },
+   {
+    "name": "VOLC_SCHEME",
+    "about": "API scheme",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "vscale": {
+  "name": "Vscale",
+  "url": "https://go-acme.github.io/lego/dns/vscale/",
+  "hint": null,
+  "wait": "VSCALE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VSCALE_API_TOKEN",
+    "about": "API token",
+    "kind": "secret"
+   }
+  ]
+ },
+ "vultr": {
+  "name": "Vultr",
+  "url": "https://go-acme.github.io/lego/dns/vultr/",
+  "hint": null,
+  "wait": "VULTR_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "VULTR_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "wannafind": {
+  "name": "Wannafind",
+  "url": "https://go-acme.github.io/lego/dns/wannafind/",
+  "hint": null,
+  "wait": "WANNAFIND_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WANNAFIND_CLIENT_ID",
+    "about": "Client ID",
+    "kind": "text"
+   },
+   {
+    "name": "WANNAFIND_CLIENT_SECRET",
+    "about": "Client secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "webglobe": {
+  "name": "Webglobe",
+  "url": "https://go-acme.github.io/lego/dns/webglobe/",
+  "hint": null,
+  "wait": "WEBGLOBE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WEBGLOBE_API_KEY",
+    "about": "API token",
+    "kind": "secret"
+   },
+   {
+    "name": "WEBGLOBE_LOGIN",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "webnamesca": {
+  "name": "webnames.ca",
+  "url": "https://go-acme.github.io/lego/dns/webnamesca/",
+  "hint": null,
+  "wait": "WEBNAMESCA_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WEBNAMESCA_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "WEBNAMESCA_API_USER",
+    "about": "API username",
+    "kind": "text"
+   }
+  ]
+ },
+ "webnamesru": {
+  "name": "webnames.ru",
+  "url": "https://go-acme.github.io/lego/dns/webnamesru/",
+  "hint": null,
+  "wait": "WEBNAMESRU_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WEBNAMESRU_API_KEY",
+    "about": "Domain API key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "websupport": {
+  "name": "Websupport",
+  "url": "https://go-acme.github.io/lego/dns/websupport/",
+  "hint": null,
+  "wait": "WEBSUPPORT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WEBSUPPORT_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "WEBSUPPORT_SECRET",
+    "about": "API secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "wedos": {
+  "name": "WEDOS",
+  "url": "https://go-acme.github.io/lego/dns/wedos/",
+  "hint": null,
+  "wait": "WEDOS_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WEDOS_USERNAME",
+    "about": "Username is the same as for the admin account",
+    "kind": "text"
+   },
+   {
+    "name": "WEDOS_WAPI_PASSWORD",
+    "about": "Password needs to be generated and IP allowed in the admin interface",
+    "kind": "secret"
+   }
+  ]
+ },
+ "westcn": {
+  "name": "West.cn/西部数码",
+  "url": "https://go-acme.github.io/lego/dns/westcn/",
+  "hint": null,
+  "wait": "WESTCN_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "WESTCN_PASSWORD",
+    "about": "API password",
+    "kind": "secret"
+   },
+   {
+    "name": "WESTCN_USERNAME",
+    "about": "Username",
+    "kind": "text"
+   }
+  ]
+ },
+ "xinnet": {
+  "name": "Xinnet",
+  "url": "https://go-acme.github.io/lego/dns/xinnet/",
+  "hint": null,
+  "wait": "XINNET_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "XINNET_AGENT_ID",
+    "about": "Agent ID",
+    "kind": "text"
+   },
+   {
+    "name": "XINNET_SECRET",
+    "about": "Application secret",
+    "kind": "secret"
+   }
+  ]
+ },
+ "yandex360": {
+  "name": "Yandex 360",
+  "url": "https://go-acme.github.io/lego/dns/yandex360/",
+  "hint": null,
+  "wait": "YANDEX360_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "YANDEX360_OAUTH_TOKEN",
+    "about": "The OAuth Token",
+    "kind": "secret"
+   },
+   {
+    "name": "YANDEX360_ORG_ID",
+    "about": "The organization ID",
+    "kind": "text"
+   }
+  ]
+ },
+ "yandexcloud": {
+  "name": "Yandex Cloud",
+  "url": "https://go-acme.github.io/lego/dns/yandexcloud/",
+  "hint": null,
+  "wait": "YANDEX_CLOUD_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "YANDEX_CLOUD_FOLDER_ID",
+    "about": "The string id of folder (aka project) in Yandex Cloud",
+    "kind": "text"
+   },
+   {
+    "name": "YANDEX_CLOUD_IAM_TOKEN",
+    "about": "The base64 encoded json which contains information about iam token of service account with 'dns.admin' permissions",
+    "kind": "secret"
+   }
+  ]
+ },
+ "yandex": {
+  "name": "Yandex PDD",
+  "url": "https://go-acme.github.io/lego/dns/yandex/",
+  "hint": null,
+  "wait": "YANDEX_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "YANDEX_PDD_TOKEN",
+    "about": "Basic authentication username",
+    "kind": "secret"
+   }
+  ]
+ },
+ "zilore": {
+  "name": "Zilore",
+  "url": "https://go-acme.github.io/lego/dns/zilore/",
+  "hint": null,
+  "wait": "ZILORE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ZILORE_ACCESS_KEY",
+    "about": "Access key",
+    "kind": "secret"
+   }
+  ]
+ },
+ "zoneee": {
+  "name": "Zone.ee",
+  "url": "https://go-acme.github.io/lego/dns/zoneee/",
+  "hint": null,
+  "wait": "ZONEEE_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ZONEEE_API_KEY",
+    "about": "API key",
+    "kind": "secret"
+   },
+   {
+    "name": "ZONEEE_API_USER",
+    "about": "API user",
+    "kind": "text"
+   },
+   {
+    "name": "ZONEEE_ENDPOINT",
+    "about": "API endpoint URL",
+    "kind": "text",
+    "extra": true
+   }
+  ]
+ },
+ "zoneedit": {
+  "name": "ZoneEdit",
+  "url": "https://go-acme.github.io/lego/dns/zoneedit/",
+  "hint": null,
+  "wait": "ZONEEDIT_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ZONEEDIT_AUTH_TOKEN",
+    "about": "Authentication token",
+    "kind": "secret"
+   },
+   {
+    "name": "ZONEEDIT_USER",
+    "about": "User ID",
+    "kind": "text"
+   }
+  ]
+ },
+ "zonomi": {
+  "name": "Zonomi",
+  "url": "https://go-acme.github.io/lego/dns/zonomi/",
+  "hint": null,
+  "wait": "ZONOMI_PROPAGATION_TIMEOUT",
+  "fields": [
+   {
+    "name": "ZONOMI_API_KEY",
+    "about": "User API key",
+    "kind": "secret"
+   }
+  ]
+ }
+}

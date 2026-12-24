@@ -1,0 +1,42 @@
+[Unit]
+Description=NTP admin web process (unprivileged)
+Requires=ntpdash-admin.socket
+Wants=ntpdash-helper.socket
+After=ntpdash-admin.socket ntpdash-helper.socket
+
+[Service]
+User=ntpdash-web
+Group=ntpdash-web
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment="NTPDASH_ORIGINS=https://@NAME@ https://@ADDRESS@"
+ExecStart=/usr/bin/gunicorn --chdir /opt/ntpdash/web --workers 1 --threads 8 --timeout 120 --worker-tmp-dir /tmp app:app
+Restart=on-failure
+RestartSec=2
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+# gunicorn always tries setgroups() and expects EPERM, so refuse calls instead of killing it
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+InaccessiblePaths=-/run/ntpdash
+MemoryMax=128M

@@ -1,0 +1,87 @@
+# Dashboard and admin site on HTTPS. install.sh fills in the values between @ signs from site.conf.
+# Port 80 only redirects.
+#
+# Both share one origin, so the headers keep the dashboard's third-party scripts away from the
+# admin site: they may connect only to /api/, cannot frame anything, and lose any admin window
+# they open (the admin pages have their own opener policy).
+limit_req_zone $binary_remote_addr zone=ntpdash_login:1m rate=10r/m;
+
+map $host $site_name { # never redirect to a name we do not own
+    default                @ADDRESS@;
+    @NAME@       $host;
+}
+map $uri $site_cache { # browsers must ask whether a page has changed, or they show the old one after a deploy
+    default                no-cache;
+    ~^/vendor/             "max-age=604800";
+    ~^/admin               no-store;
+    /api/orbits.json       no-cache;
+    ~^/api/                no-store;
+}
+map $uri $site_opener {
+    default                "";
+    ~^/admin               same-origin;
+}
+map $uri $site_csp {
+    default                "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://$host/api/; worker-src blob:; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
+    ~^/admin               "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
+    ~^/api/                "default-src 'none'";
+}
+
+ssl_certificate /etc/nginx/ntpdash/cert.pem;
+ssl_certificate_key /etc/nginx/ntpdash/key.pem;
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    server_tokens off;
+    return 301 https://$site_name$request_uri;
+}
+
+server { # unknown host names (DNS rebinding)
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name _;
+    return 444;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name @NAME@ @ADDRESS@;
+    server_tokens off;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 32k;
+
+    allow @LAN@;
+    allow 127.0.0.1;
+    deny all;
+
+    root /opt/ntpdash/static;
+    index index.html;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Cache-Control $site_cache always;
+    add_header Cross-Origin-Opener-Policy $site_opener always;
+    add_header Content-Security-Policy $site_csp always;
+
+    location / { try_files $uri $uri/ =404; }
+    location = /api/state.json { alias /run/ntpdash/state.json; default_type application/json; }
+    location = /api/history.json { alias /run/ntpdash/history.json; default_type application/json; }
+    location = /api/history-day.json { alias /run/ntpdash/history-day.json; default_type application/json; }
+    location = /api/history-week.json { alias /run/ntpdash/history-week.json; default_type application/json; }
+    location = /api/orbits.json { alias /var/lib/ntpdash-orbits/orbits.json; default_type application/json; }
+    location /api/ { return 404; }
+
+    location = /admin { return 302 /admin/; }
+    location /admin/ { alias /opt/ntpdash/admin-static/; index index.html; }
+    location = /admin/api/login {
+        limit_req zone=ntpdash_login burst=5 nodelay;
+        limit_req_status 429;
+        include /etc/nginx/ntpdash/proxy.conf;
+    }
+    location /admin/api/ { include /etc/nginx/ntpdash/proxy.conf; }
+}

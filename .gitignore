@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.tgz
+*.pem
+*.key
+users.json
+.env
+
+# Values for one installation. site.example.conf shows the format
+site.conf
+*.p12
+*.log
+*.local.*
+node_modules/
+.claude/

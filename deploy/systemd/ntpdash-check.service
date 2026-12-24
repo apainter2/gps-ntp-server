@@ -1,0 +1,13 @@
+[Unit]
+Description=Record pending updates and whether a reboot is needed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /opt/ntpdash/helper/check.py
+RuntimeDirectory=ntpdash-public
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=5min
+Nice=10

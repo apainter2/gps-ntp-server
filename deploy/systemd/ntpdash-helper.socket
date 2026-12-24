@@ -1,0 +1,11 @@
+[Unit]
+Description=NTP admin helper socket
+
+[Socket]
+ListenStream=/run/ntpdash-helper.sock
+SocketUser=root
+SocketGroup=ntpdash-web
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

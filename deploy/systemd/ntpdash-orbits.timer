@@ -1,0 +1,10 @@
+[Unit]
+Description=Download satellite orbits once a day
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=6h
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

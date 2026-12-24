@@ -1,0 +1,12 @@
+[Unit]
+Description=Load the HTTPS certificate and confirm that nginx serves it
+# an admin may retry several times in a row
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ntpdash/cert-apply.sh
+TimeoutStartSec=45
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes

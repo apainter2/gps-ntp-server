@@ -1,0 +1,41 @@
+# %i is telegram or email
+[Unit]
+Description=Send NTP server faults by %i
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/var/lib/ntpdash/%i.json
+
+[Service]
+User=ntpdash-alert
+Group=ntpdash-alert
+# To read /run/ntpdash/state.json
+SupplementaryGroups=www-data
+UMask=0077
+StateDirectory=ntpdash-alert/%i
+StateDirectoryMode=0700
+LoadCredential=channel:/var/lib/ntpdash/%i.json
+ExecStart=/usr/bin/python3 -I -B /opt/ntpdash/alerts/notify.py %i
+Restart=always
+RestartSec=30
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

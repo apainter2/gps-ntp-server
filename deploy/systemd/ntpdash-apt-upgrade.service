@@ -1,0 +1,15 @@
+[Unit]
+Description=Install package updates (started from the NTP admin page)
+OnSuccess=ntpdash-check.service
+OnFailure=ntpdash-check.service
+
+[Service]
+Type=oneshot
+# needrestart lists services but does not restart them (l)
+Environment=DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l LC_ALL=C.UTF-8
+ExecStart=/usr/bin/apt-get -y -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold --with-new-pkgs upgrade
+StandardOutput=truncate:/var/lib/ntpdash/jobs/upgrade.log
+StandardError=inherit
+TimeoutStartSec=2h
+# never kill dpkg half way because of a memory limit or a stop of another unit
+KillMode=process

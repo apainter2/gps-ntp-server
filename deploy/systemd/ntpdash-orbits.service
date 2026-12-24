@@ -1,0 +1,33 @@
+[Unit]
+Description=Download satellite orbits from CelesTrak for the dashboard globe
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ntpdash-orbits
+Group=ntpdash-orbits
+UMask=0022
+StateDirectory=ntpdash-orbits
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 -I -B /opt/ntpdash/orbits/fetch.py
+TimeoutStartSec=5min
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=

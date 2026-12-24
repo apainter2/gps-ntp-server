@@ -1,0 +1,7 @@
+/var/log/ntpdash/audit.log {
+    monthly
+    rotate 24
+    compress
+    missingok
+    notifempty
+}

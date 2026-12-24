@@ -1,0 +1,29 @@
+[Unit]
+Description=Get or renew the Let's Encrypt certificate
+# an admin may retry several times in a row
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /opt/ntpdash/helper/renew.py
+TimeoutStartSec=12min
+UMask=0077
+ReadWritePaths=/var/lib/ntpdash /var/log/ntpdash /etc/nginx/ntpdash /run
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_CHOWN CAP_FOWNER

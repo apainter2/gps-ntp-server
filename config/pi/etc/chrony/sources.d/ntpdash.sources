@@ -1,0 +1,6 @@
+# Written by ntpdash-helper from /var/lib/ntpdash/config.json. Use the admin page, not an editor.
+server ntp1.npl.co.uk iburst
+server ntp1.ja.net iburst
+server ntp0.cam.ac.uk iburst
+server time.cloudflare.com iburst nts
+pool 0.uk.pool.ntp.org iburst maxsources 2

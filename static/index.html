@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS Time Server</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="logo.svg" alt="" width="36" height="36"><span>GPS Time Server<small><span id="site"></span><span id="model"></span></small></span></a>
+  <div id="chip" class="chip warn">Connecting…</div>
+  <div id="clock" class="clock"></div>
+  <a class="admin" href="/admin/">Admin</a>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main>
+  <section class="cards" id="cards"></section>
+  <details class="panel wide glossary"><summary>What do these figures mean?</summary>
+    <dl>
+      <dt>PPS</dt><dd>Pulse per second: an electrical signal from the GPS receiver that marks the exact start of each second. “Locked” means the clock is following it.</dd>
+      <dt>Stratum</dt><dd>Distance from a reference clock. GPS and PPS are stratum 0, and a server that follows them directly, such as this one, is stratum 1.</dd>
+      <dt>Clock offset</dt><dd>The estimated difference between this server’s clock and true time.</dd>
+      <dt>Frequency error</dt><dd>How fast or slow the server’s own oscillator runs before correction, in parts per million. “Skew” is the uncertainty of that figure.</dd>
+      <dt>Root delay and dispersion</dt><dd>The network delay to the reference clock, and the largest error that may have built up since it was last measured.</dd>
+      <dt>HDOP and PDOP</dt><dd>How well the satellites are spread across the sky, horizontally and overall. Lower is better, and below 2 is very good.</dd>
+      <dt>dB-Hz</dt><dd>A measure of how strong a satellite’s signal is compared with the background noise. Higher is better.</dd>
+      <dt>Antenna</dt><dd>The receiver watches for a short circuit on its antenna connection. It cannot tell that an antenna has been unplugged.</dd>
+      <dt>Load</dt><dd>The average number of tasks running or waiting over the last 1, 5 and 15 minutes. This server has four processor cores.</dd>
+    </dl></details>
+  <section class="panel globe-panel">
+    <h2>Satellites
+      <label class="tog"><input type="checkbox" id="rot" checked> Rotate</label>
+      <label class="tog"><input type="checkbox" id="allsats" checked> Show satellites below the horizon</label></h2>
+    <p class="desc">Live positions of the world’s navigation satellites and the International Space Station (ISS). Lines show the signals from the satellites that this server is using, and fainter satellites are below its horizon. Heights are not to scale. Point to a satellite to see its name, or select it to see its orbit.</p>
+    <div id="globe"></div>
+    <div class="legend" id="legend"></div>
+    <div class="satbar"><label>Satellite <select id="satpick"><option value="">None selected</option></select></label>
+      <span id="satinfo" role="status"></span></div>
+    <p class="desc" id="isspass"></p>
+    <p class="desc" id="orbitsrc"></p>
+  </section>
+  <section class="panel sky-panel"><h2>Sky view</h2>
+    <p class="desc">The sky as seen from this server. The centre is directly overhead and the outer ring is the horizon. Faded satellites are visible but not in use. The ISS appears as a star when it passes over.</p><canvas id="sky"></canvas>
+    <h2 class="sub">Signal strength</h2>
+    <p class="desc">How clearly each satellite is heard, in dB-Hz. Above 35 is strong and below 20 is weak. Colours match the sky view, and faded bars are not in use. <span id="snrsum"></span></p><canvas id="snr" role="img"></canvas></section>
+  <details class="panel wide glossary" id="satlist"><summary>List of satellites <span id="sat_sum" class="dim"></span></summary>
+    <p class="desc">Every satellite that the receiver reports. “Number” is the label in the sky view and under the signal bars. A dash under “Signal” means that the satellite is not heard, and elsewhere that its position is not known.</p>
+    <div class="scroll"><table id="t_sat"></table></div></details>
+  <section class="panel chart-panel"><h2>Clock offset <small class="span">last 3 hours</small>
+      <span class="ranges" role="group" aria-label="Time range"><button type="button" data-range="recent" aria-pressed="true">3 hours</button><button type="button" data-range="day" aria-pressed="false">24 hours</button><button type="button" data-range="week" aria-pressed="false">7 days</button></span></h2>
+    <p class="desc">How far this server’s clock is estimated to be from true time. Closer to zero is better. Over 24 hours and 7 days the line is an average, and the shading shows the highest and lowest values. A spike far larger than the rest runs off the chart, so that the rest can still be read.</p><canvas id="c_off"></canvas></section>
+  <section class="panel chart-panel"><h2>Satellites <small class="span">last 3 hours</small>
+      <span class="ranges" role="group" aria-label="Time range"><button type="button" data-range="recent" aria-pressed="true">3 hours</button><button type="button" data-range="day" aria-pressed="false">24 hours</button><button type="button" data-range="week" aria-pressed="false">7 days</button></span></h2>
+    <p class="desc"><span class="key used"></span>In use <span class="key seen"></span>Visible. At least four must be in use to work out position and time.</p><canvas id="c_sat"></canvas></section>
+  <section class="panel wide"><h2>Time sources</h2>
+    <p class="desc">PPS sets the clock. The internet sources check it, and take over if GPS fails. “Standby” means that a source agrees with PPS and is ready if needed. “Reach” is the percentage of the last eight requests that were answered.</p><div class="scroll"><table id="t_src"></table></div></section>
+  <section class="panel wide"><h2>Clients <small id="cl_sum"></small></h2>
+    <p class="desc">Devices on the local network that have asked this server for the time since its time service last started. Names come from the network’s name service, and a dash means that it has none for that address.</p><div class="scroll"><table id="t_cl"></table></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="vendor/globe.gl.min.js"></script>
+<script src="vendor/satellite.min.js"></script>
+<script src="orbits.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

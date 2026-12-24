@@ -1,0 +1,23 @@
+[Unit]
+Description=Set the GPS receiver to stationary mode
+After=gpsd.service
+Requisite=gpsd.service
+PartOf=gpsd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+DynamicUser=yes
+ExecStart=/opt/ntpdash/gps-stationary.sh
+TimeoutStartSec=3min
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=gpsd.service

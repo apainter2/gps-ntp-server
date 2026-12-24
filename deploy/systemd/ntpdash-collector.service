@@ -1,0 +1,30 @@
+[Unit]
+Description=NTP dashboard collector (read-only)
+After=chrony.service gpsd.service
+Wants=chrony.service
+
+[Service]
+User=_chrony
+Group=www-data
+UMask=0027
+RuntimeDirectory=ntpdash
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+StateDirectory=ntpdash-history
+StateDirectoryMode=0750
+ExecStart=/usr/bin/python3 -I /opt/ntpdash/collector/collector.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/run/chrony
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=96M
+
+[Install]
+WantedBy=multi-user.target

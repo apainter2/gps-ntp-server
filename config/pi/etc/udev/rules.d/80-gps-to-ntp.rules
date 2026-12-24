@@ -1,0 +1,4 @@
+# ttyAMA0 readable by gpsd/chrony; /dev/gps0 symlink
+KERNEL=="ttyAMA0", SYMLINK+="gps0", MODE="0666"
+# /dev/pps0 -> /dev/gpspps0
+KERNEL=="pps0", SYMLINK+="gpspps0", MODE="0666"
